@@ -1,0 +1,334 @@
+[2026-03-26 19:42:11] [SIM] Revenue ZMW 5450000.00
+[2026-03-26 19:42:47] [SIM] Revenue ZMW 5276699.04
+[2026-03-26 19:51:28] [SAVE] Simulation saved at month 3
+[2026-03-26 19:51:30] [SAVE] Simulation saved at month 3
+[2026-03-26 19:51:31] [SAVE] Simulation saved at month 3
+[2026-03-26 19:51:32] [SAVE] Simulation saved at month 3
+[2026-03-26 19:51:32] [SAVE] Simulation saved at month 3
+[2026-03-26 19:51:32] [SAVE] Simulation saved at month 3
+[2026-03-26 19:51:33] [SAVE] Simulation saved at month 3
+[2026-03-26 19:51:33] [SAVE] Simulation saved at month 3
+[2026-03-26 19:51:34] [LOAD] Simulation loaded from month 3
+[2026-03-26 20:17:47] [LOAD] Simulation loaded from month 3
+[2026-03-26 20:18:35] [SAVE] Simulation saved at month 3
+[2026-03-27 16:22:14] [SIM] Revenue ZMW 810000.00
+[2026-03-27 16:26:04] [SIM] Revenue ZMW 810000.00
+[2026-03-27 16:27:02] [SIM] Revenue ZMW 29183.20
+[2026-03-27 16:27:11] [SAVE] Simulation saved at month 6
+[2026-03-27 16:27:14] [SAVE] Simulation saved at month 6
+[2026-03-27 16:27:15] [SAVE] Simulation saved at month 6
+[2026-03-27 16:27:15] [SAVE] Simulation saved at month 6
+[2026-03-27 16:28:20] [SAVE] Simulation saved at month 6
+[2026-03-27 16:28:23] [SIM] Revenue ZMW 26368.24
+[2026-03-27 16:33:31] [SAVE] Simulation saved at month 7
+[2026-04-16 08:59:09] [SIM] Revenue ZMW 3210000.00
+[2026-04-16 09:10:45] [SAVE] Simulation saved at month 2
+[2026-04-16 09:10:54] [SIM] Revenue ZMW 4407882.47
+[2026-04-16 09:10:56] [SAVE] Simulation saved at month 3
+[2026-04-16 09:10:59] [LOAD] Simulation loaded from month 3
+[2026-04-16 09:11:21] [LOAD] Simulation loaded from month 3
+[2026-04-16 09:18:38] [SAVE] Simulation saved at month 3
+[2026-04-16 09:18:40] [LOAD] Simulation loaded from month 3
+[2026-04-16 09:18:40] [LOAD] Simulation loaded from month 3
+[2026-04-16 09:18:53] [LOAD] Simulation loaded from month 3
+[2026-04-16 09:18:57] [SAVE] Simulation saved at month 3
+[2026-04-16 09:18:58] [SAVE] Simulation saved at month 3
+[2026-04-16 11:48:29] [SIM] Revenue ZMW 4673496.07
+[2026-04-16 11:48:29] [SIM] Revenue ZMW 4803131.15
+[2026-04-16 11:58:47] [SAVE] Simulation saved at month 5
+[2026-04-16 11:58:50] [SAVE] Simulation saved at month 5
+[2026-04-16 11:58:51] [SAVE] Simulation saved at month 5
+[2026-04-16 11:58:51] [SAVE] Simulation saved at month 5
+[2026-04-16 11:58:52] [SAVE] Simulation saved at month 5
+[2026-04-16 11:58:52] [SAVE] Simulation saved at month 5
+[2026-04-16 11:58:52] [SAVE] Simulation saved at month 5
+[2026-04-16 11:58:52] [SAVE] Simulation saved at month 5
+[2026-04-16 12:01:51] [LOAD] Simulation loaded from month 5
+[2026-04-16 21:32:19] [SAVE] Simulation saved at month 5
+[2026-04-16 21:32:20] [SAVE] Simulation saved at month 5
+[2026-04-16 21:34:18] [SAVE] Simulation saved at month 5
+[2026-04-16 21:34:44] [SAVE] Simulation saved at month 5
+[2026-04-16 21:34:45] [SAVE] Simulation saved at month 5
+[2026-04-16 21:34:46] [SAVE] Simulation saved at month 5
+[2026-04-16 21:35:28] [SIM] Revenue ZMW 4295019.43
+[2026-04-16 21:35:33] [SAVE] Simulation saved at month 6
+[2026-04-16 21:35:36] [SAVE] Simulation saved at month 6
+[2026-04-16 21:40:30] [SIM] Revenue ZMW 182081553.88
+[2026-04-16 21:41:34] [SIM] Revenue ZMW 470293880.51
+[2026-04-16 21:41:42] [SAVE] Simulation saved at month 8
+[2026-04-16 21:41:45] [SAVE] Simulation saved at month 8
+[2026-04-16 21:41:45] [SAVE] Simulation saved at month 8
+[2026-04-16 21:41:45] [SAVE] Simulation saved at month 8
+[2026-04-16 21:41:45] [SAVE] Simulation saved at month 8
+[2026-04-16 21:43:07] [SIM] Revenue ZMW 610722082.40
+[2026-04-16 21:43:23] [SAVE] Simulation saved at month 9
+[2026-04-18 18:38:54] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:04] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:06] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:06] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:07] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:07] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:08] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:09] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:09] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:10] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:10] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:10] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:10] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:21] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:39:21] [LOAD] Simulation loaded from month 9
+[2026-04-18 18:40:52] [SIM] Revenue ZMW 7369478.47
+[2026-04-18 18:41:09] [SAVE] Simulation saved at month 10
+[2026-04-18 18:41:13] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:41:59] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:22] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:24] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:25] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:25] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:25] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:25] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:25] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:26] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:26] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:26] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:26] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:27] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:27] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:30] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:30] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:31] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:31] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:31] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:31] [SAVE] Simulation saved at month 10
+[2026-04-18 18:42:32] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:39] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:39] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:40] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:40] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:41] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:41] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:41] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:41] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:42] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:42] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:42] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:43] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:43] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:43] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:43] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:44] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:44] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:44] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:45] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:45] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:45] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:45] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:46] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:42:46] [LOAD] Simulation loaded from month 10
+[2026-04-18 18:46:06] [SIM] Revenue ZMW 2415190.11
+[2026-04-18 18:46:19] [SAVE] Simulation saved at month 11
+[2026-04-18 18:46:20] [SAVE] Simulation saved at month 11
+[2026-04-18 18:46:20] [SAVE] Simulation saved at month 11
+[2026-04-18 18:46:21] [SAVE] Simulation saved at month 11
+[2026-04-18 18:46:21] [SAVE] Simulation saved at month 11
+[2026-04-18 18:46:23] [SIM] Revenue ZMW 2140633.07
+[2026-04-18 18:46:25] [SIM] Revenue ZMW 1903443.15
+[2026-04-18 18:46:27] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:27] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:28] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:28] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:28] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:29] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:29] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:29] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:29] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:30] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:30] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:30] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:31] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:31] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:31] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:32] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:32] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:32] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:32] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:33] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:33] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:33] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:34] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:34] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:34] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:35] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:35] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:35] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:36] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:36] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:36] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:36] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:38] [SIM] Revenue ZMW 1880000.00
+[2026-04-18 18:46:41] [SAVE] Simulation saved at month 10
+[2026-04-18 18:46:42] [SAVE] Simulation saved at month 10
+[2026-04-18 18:47:25] [SIM] Revenue ZMW 2672000.00
+[2026-04-18 18:47:43] [SIM] Revenue ZMW 3206400.00
+[2026-04-18 18:47:46] [SAVE] Simulation saved at month 12
+[2026-04-18 18:47:55] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:25] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:26] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:26] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:26] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:27] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:27] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:27] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:27] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:28] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:28] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:28] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:28] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:29] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:29] [LOAD] Simulation loaded from month 12
+[2026-04-18 18:48:29] [LOAD] Simulation loaded from month 12
+[2026-04-19 03:27:33] [SAVE] Simulation saved at month 1
+[2026-04-19 03:28:49] [SAVE] Simulation saved at month 1
+[2026-04-19 03:28:54] [SAVE] Simulation saved at month 1
+[2026-04-19 03:28:55] [LOAD] Simulation loaded from month 1
+[2026-04-19 03:33:23] [SIM] Revenue ZMW 5891654.99
+[2026-04-19 03:33:47] [SAVE] Simulation saved at month 2
+[2026-04-19 03:33:50] [LOAD] Simulation loaded from month 2
+[2026-04-19 03:34:01] [LOAD] Simulation loaded from month 2
+[2026-04-19 04:04:17] [SIM] Revenue ZMW 5787924.04
+[2026-04-19 04:04:30] [DBSAVE] Simulation saved to SQLite database at month 2
+[2026-04-19 04:04:38] [DBLOAD] Simulation loaded from SQLite database at month 2
+[2026-04-19 04:04:46] [LOAD] Simulation loaded from month 2
+[2026-04-19 04:09:55] [SIM] Revenue ZMW 5550000.00
+[2026-04-19 04:10:31] [DBSAVE] Simulation saved to SQLite database at month 5
+[2026-04-19 04:10:37] [DBLOAD] Simulation loaded from SQLite database at month 5
+[2026-04-19 04:11:15] [LOAD] Simulation loaded from month 2
+[2026-04-19 04:11:21] [DBLOAD] Simulation loaded from SQLite database at month 5
+[2026-04-19 04:11:31] [DBLOAD] Simulation loaded from SQLite database at month 5
+[2026-04-19 04:14:52] [SIM] Revenue ZMW 1893900.00
+[2026-04-19 04:14:55] [DBSAVE] Simulation saved to SQLite database at month 2
+[2026-04-19 04:17:47] [DBSAVE] Simulation saved to SQLite database at month 2
+[2026-04-19 04:18:09] [DBSAVE] Simulation saved to SQLite database at month 2
+[2026-04-19 04:19:33] [DBSAVE] Simulation saved to SQLite database at month 2
+[2026-04-19 04:19:38] [DBLOAD] Simulation loaded from SQLite database at month 2
+[2026-04-19 04:42:56] [DBLOAD] Simulation loaded from SQLite database at month 2
+[2026-04-19 05:02:09] [LOAD] Simulation loaded from month 2
+[2026-04-19 05:02:23] [DBLOAD] Simulation loaded from SQLite database at month 2
+[2026-04-19 05:03:01] [DBLOAD] Simulation loaded from SQLite database at month 2
+[2026-04-19 05:19:56] [DBLOAD] Simulation loaded from SQLite database at month 2
+[2026-04-19 05:50:42] [SAVE] Simulation saved at month 1
+[2026-04-19 05:50:46] [DBSAVE] Simulation saved to SQLite database at month 1
+[2026-04-19 05:51:10] [SIM] Revenue ZMW 5118403.53
+[2026-04-19 05:51:14] [SIM] Revenue ZMW 5359989.95
+[2026-04-19 05:51:16] [SIM] Revenue ZMW 5626219.14
+[2026-04-19 06:03:40] [SIM] Revenue ZMW 5118403.53
+[2026-04-19 06:13:15] [LOAD] Simulation loaded from month 1
+[2026-04-19 15:43:32] [SIM] Revenue ZMW 5118403.53
+[2026-04-19 15:44:28] [SIM] Revenue ZMW 3882.79
+[2026-04-19 15:44:36] [SIM] Revenue ZMW 3257.95
+[2026-04-20 13:23:42] [SIM] Revenue ZMW 3619804.40
+[2026-04-20 13:23:44] [SIM] Revenue ZMW 4367661.30
+[2026-04-20 13:26:50] [SIM] Revenue ZMW 4003689.53
+[2026-04-20 13:26:51] [SIM] Revenue ZMW 4003689.53
+[2026-04-20 13:26:52] [SIM] Revenue ZMW 4003689.53
+[2026-04-20 13:26:52] [SIM] Revenue ZMW 4003689.53
+[2026-04-20 13:31:19] [DBSAVE] Simulation saved to SQLite database at month 7
+[2026-04-20 13:32:05] [DBLOAD] Simulation loaded from SQLite database at month 7
+[2026-04-20 13:36:44] [SIM] Revenue ZMW 5118403.53
+[2026-04-20 13:37:08] [SIM] Revenue ZMW 2770827.87
+[2026-04-20 13:37:38] [SIM] Revenue ZMW 5726992.97
+[2026-04-20 14:59:55] [SIM] Revenue ZMW 5118403.53
+[2026-04-20 14:59:56] [SIM] Revenue ZMW 5359989.95
+[2026-04-20 15:01:07] [SIM] Revenue ZMW 621000.00
+[2026-04-20 15:01:09] [SIM] Revenue ZMW 621000.00
+[2026-04-20 15:01:09] [SIM] Revenue ZMW 621000.00
+[2026-04-20 15:01:09] [SIM] Revenue ZMW 621000.00
+[2026-04-20 15:06:44] [DBLOAD] Simulation loaded from SQLite database at month 7
+[2026-04-20 15:09:44] [SIM] Revenue ZMW 280258.27
+[2026-04-21 00:06:13] [SIM] Revenue ZMW 198000.00
+[2026-04-21 00:06:17] [DBSAVE] Simulation saved to SQLite database at month 3
+[2026-04-21 00:06:26] [DBLOAD] Simulation loaded from SQLite database at month 3
+[2026-04-21 08:03:43] [SIM] Revenue ZMW 2750000.00
+[2026-04-21 08:05:18] [DBSAVE] Simulation saved to SQLite database at month 3
+[2026-04-21 08:05:31] [DBLOAD] Simulation loaded from SQLite database at month 3
+[2026-04-21 15:28:51] [SAVE] Simulation saved at month 1
+[2026-04-21 15:29:02] [DBLOAD] Simulation loaded from SQLite database at month 3
+[2026-04-21 23:08:11] [SAVE] Simulation saved at month 9
+[2026-04-21 23:08:16] [DBSAVE] Simulation saved to SQLite database at month 9
+[2026-04-21 23:08:34] [DBLOAD] Simulation loaded from SQLite database at month 9
+[2026-04-21 23:11:57] [DBSAVE] Simulation saved to SQLite database at month 9
+[2026-04-21 23:12:01] [SAVE] Simulation saved at month 9
+[2026-04-21 23:12:05] [SAVE] Simulation saved at month 9
+[2026-04-21 23:12:06] [SAVE] Simulation saved at month 9
+[2026-04-21 23:12:06] [SAVE] Simulation saved at month 9
+[2026-04-21 23:12:27] [SAVE] Simulation saved at month 9
+[2026-04-21 23:12:29] [SAVE] Simulation saved at month 9
+[2026-04-21 23:12:29] [SAVE] Simulation saved at month 9
+[2026-04-21 23:14:17] [SAVE] Simulation saved at month 9
+[2026-04-21 23:14:18] [SAVE] Simulation saved at month 9
+[2026-04-21 23:14:18] [SAVE] Simulation saved at month 9
+[2026-04-21 23:14:19] [SAVE] Simulation saved at month 9
+[2026-04-21 23:14:19] [SAVE] Simulation saved at month 9
+[2026-04-21 23:14:19] [SAVE] Simulation saved at month 9
+[2026-04-21 23:14:19] [SAVE] Simulation saved at month 9
+[2026-04-21 23:14:19] [SAVE] Simulation saved at month 9
+[2026-04-21 23:14:20] [SAVE] Simulation saved at month 9
+[2026-04-21 23:14:20] [SAVE] Simulation saved at month 9
+[2026-04-21 23:14:20] [SAVE] Simulation saved at month 9
+[2026-04-21 23:14:21] [DBSAVE] Simulation saved to SQLite database at month 9
+[2026-04-21 23:14:30] [DBLOAD] Simulation loaded from SQLite database at month 9
+[2026-04-21 23:15:38] [DBSAVE] Simulation saved to SQLite database at month 9
+[2026-04-21 23:25:56] [DBLOAD] Simulation loaded from SQLite database at month 9
+[2026-04-21 23:27:12] [LOAD] Simulation loaded from month 9
+[2026-04-21 23:58:20] [SIM] Revenue ZMW 2566403.53
+[2026-04-21 23:59:45] [DBLOAD] Simulation loaded from SQLite database at month 9
+[2026-04-22 00:00:36] [SIM] Revenue ZMW 2030400.00
+[2026-04-22 00:01:12] [SIM] Revenue ZMW 1985040.00
+[2026-04-22 00:03:47] [SIM] Revenue ZMW 3710055.91
+[2026-04-22 00:05:00] [SIM] Revenue ZMW 8192055.91
+[2026-04-22 00:07:40] [DBLOAD] Simulation loaded from SQLite database at month 9
+[2026-04-22 00:07:55] [DBSAVE] Simulation saved to SQLite database at month 9
+[2026-04-22 00:08:01] [SAVE] Simulation saved at month 9
+[2026-04-22 00:08:10] [LOAD] Simulation loaded from month 9
+[2026-04-22 00:08:15] [LOAD] Simulation loaded from month 9
+[2026-04-22 00:11:57] [SIM] Revenue ZMW 8192055.91
+[2026-04-22 00:13:08] [SIM] Revenue ZMW 3531855.91
+[2026-04-22 00:13:54] [SIM] Revenue ZMW 3512055.91
+[2026-04-22 00:14:28] [DBSAVE] Simulation saved to SQLite database at month 12
+[2026-04-22 01:00:10] [DBSAVE] Simulation saved to SQLite database at month 1
+[2026-04-22 01:00:38] [SIM] Revenue ZMW 2566403.53
+[2026-04-22 01:50:29] [SIM] Revenue ZMW 2566403.53
+[2026-04-22 01:51:33] [SIM] Revenue ZMW 199890.00
+[2026-04-22 01:52:01] [SIM] Revenue ZMW 2754390.00
+[2026-04-22 01:52:25] [SIM] Revenue ZMW 0.00
+[2026-04-22 01:53:12] [SIM] Revenue ZMW 140400.00
+[2026-04-22 01:53:41] [SIM] Revenue ZMW 147435.00
+[2026-04-22 01:54:25] [SIM] Revenue ZMW 140400.00
+[2026-04-22 01:54:36] [SIM] Revenue ZMW 153315.00
+[2026-04-22 01:56:11] [SIM] Revenue ZMW 2758403.53
+[2026-04-22 01:57:17] [SIM] Revenue ZMW 669393.25
+[2026-04-22 02:01:55] [SIM] Revenue ZMW 345088.32
+[2026-04-22 02:06:03] [SIM] Revenue ZMW 4179393.25
+[2026-04-22 02:06:17] [SIM] Revenue ZMW 288393.25
+[2026-04-22 02:06:31] [SIM] Revenue ZMW 279393.25
+[2026-04-22 09:37:07] [SIM] Revenue ZMW 2566403.53
+[2026-04-22 09:37:16] [SIM] Revenue ZMW 5120903.53
+[2026-04-22 09:38:36] [LOAD] Simulation loaded from month 9
+[2026-04-22 09:39:25] [SIM] Revenue ZMW 37100559.06
+[2026-04-22 10:15:31] [DBSAVE] Simulation saved to SQLite database at month 10
+[2026-04-22 10:17:11] [SIM] Revenue ZMW 950400.00
+[2026-04-22 10:58:11] [SIM] Revenue ZMW 7020000.00
+[2026-04-22 10:58:18] [SAVE] Simulation saved at month 12
+[2026-04-22 10:58:51] [SIM] Revenue ZMW 2514520.00
+[2026-04-22 10:58:54] [SAVE] Simulation saved at month 1
+[2026-04-22 10:59:19] [SIM] Revenue ZMW 7020000.00
+[2026-04-22 11:00:24] [SIM] Revenue ZMW 7020000.00
+[2026-04-22 11:00:32] [SIM] Revenue ZMW 7020000.00
+[2026-04-22 11:00:37] [SIM] Revenue ZMW 7020000.00
+[2026-04-22 11:00:42] [SIM] Revenue ZMW 7020000.00
+[2026-04-22 11:00:47] [SIM] Revenue ZMW 7020000.00
+[2026-04-22 11:00:50] [SIM] Revenue ZMW 7020000.00
+[2026-04-22 11:01:53] [SIM] Revenue ZMW 3940000.00
+[2026-04-22 11:02:07] [SIM] Revenue ZMW 2540000.00
+[2026-04-22 11:02:29] [SIM] Revenue ZMW 4164000.00
+[2026-04-22 11:03:23] [SIM] Revenue ZMW 7020000.00

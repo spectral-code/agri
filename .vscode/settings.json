@@ -1,0 +1,6 @@
+{
+  "java.project.referencedLibraries": [
+    "C:\\JAVAFX\\javafx-sdk-25.0.2\\lib\\*.jar",
+    "${workspaceFolder}\\sqlite-jdbc-3.42.0.0.jar"
+  ]
+}

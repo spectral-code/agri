@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    
+
+
+    {
+      "type": "java",
+      "name": "Launch AgriTwinZM",
+      "request": "launch",
+      "mainClass": "AgriTwinZM",
+      "classPaths": [
+        "${workspaceFolder}",
+        "${workspaceFolder}/sqlite-jdbc-3.42.0.0.jar"
+      ],
+      "vmArgs": "--module-path \"C:\\JAVAFX\\javafx-sdk-25.0.2\\lib\" --add-modules javafx.controls,javafx.fxml"
+    }
+  ]
+}
