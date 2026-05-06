@@ -61,6 +61,7 @@ public class DatabaseManager {
         }
     }
 
+    // Lets the rest of the app check database readiness without opening its own connection.
     public static boolean isAvailable() {
         initialize();
         return available;
@@ -99,6 +100,7 @@ public class DatabaseManager {
         }
     }
 
+    // Returns the newest saved simulation row so the app can restore the latest session quickly.
     public static SimulationDataManager.SimulationState loadLatestState() throws SQLException {
         if (!isAvailable()) throw new SQLException("SQLite is not available");
         // The main app loads the most recent save by default.
@@ -118,19 +120,21 @@ public class DatabaseManager {
             maize.setCurrentStock(rs.getDouble("maize_stock"));
             Tomato tomato = new Tomato(
                     "Local Roma Tomato",
+                    "Roma",
+                    "Lusaka",
                     rs.getDouble("tomato_prod"),
                     rs.getInt("tomato_shelf"),
                     rs.getString("tomato_storage"),
                     rs.getDouble("tomato_spoilage"),
-                    rs.getDouble("tomato_price")
+                    rs.getDouble("tomato_price"),
+                    rs.getDouble("tomato_temp"),
+                    false
             );
-            if (rs.getString("tomato_storage") != null) {
-                tomato.setStorageType(rs.getString("tomato_storage"));
-            }
             return new SimulationDataManager.SimulationState(maize, tomato, rs.getInt("month"));
         }
     }
 
+    // Returns every saved row for the database viewer screen.
     public static ArrayList<DatabaseRecord> loadAllStates() throws SQLException {
         if (!isAvailable()) throw new SQLException("SQLite is not available");
         ArrayList<DatabaseRecord> records = new ArrayList<>();

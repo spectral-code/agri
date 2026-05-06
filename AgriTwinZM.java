@@ -26,31 +26,40 @@ import java.util.ArrayList;
  */
 public class AgriTwinZM extends javafx.application.Application {
 
-    // ─── Premium Agriculture Colour Palette ────────────────────
-    static final String BG_DARK      = "#071512";  // Deep forest base
-    static final String BG_PANEL     = "#0d201c";  // Panel evergreen
-    static final String BG_CARD      = "#13312b";  // Card emerald slate
-    static final String BG_ACCENT    = "#1d4b41";  // Accent teal-green
-    static final String GREEN_PRI    = "#44c39a";  // Primary accent
-    static final String GREEN_BRIGHT = "#7ef0bf";  // Bright mint
-    static final String GREEN_LIGHT  = "#f5d77b";  // Champagne highlight
-    static final String GREEN_DARK   = "#1f8a6d";  // Rich green
-    static final String GOLD         = "#ffd166";  // Gold accent
-    static final String RED          = "#ff6b6b";  // Alert red
-    static final String ORANGE       = "#ff9f43";  // Warm orange
-    static final String CYAN         = "#8be9d0";  // Aqua highlight
-    static final String PURPLE       = "#7a77ff";  // Electric accent
-    static final String TEXT_PRI     = "#f7fff9";  // Crisp text
-    static final String TEXT_MUT     = "#9fc4ba";  // Muted text
-    static final String BORDER       = "#24584d";  // Border tone
-    static final String SHADOW       = "rgba(0,0,0,0.42)"; // Shadow color
+    // ─── Dark Theme with Vibrant Accents for Projector ────────────────────
+    static final String BG_DARK      = "#1a1a1a";  // Very dark base
+    static final String BG_PANEL     = "#2a2a2a";  // Dark panel
+    static final String BG_CARD      = "#333333";  // Dark card
+    static final String BG_ACCENT    = "#3a3a3a";  // Accent darker grey
+    static final String BLUE_PRI     = "#00d4ff";  // Bright cyan primary
+    static final String BLUE_BRIGHT  = "#00ff88";  // Bright lime green
+    static final String BLUE_LIGHT   = "#ffaa00";  // Vibrant orange
+    static final String BLUE_DARK    = "#00ffff";  // Bright cyan dark
+    static final String WHITE        = "#ffffff";  // Pure white
+    static final String GREY_TEXT    = "#e8e8e8";  // Bright grey text
+    static final String GREY_MUT     = "#b0b0b0";  // Medium grey muted
+    static final String BORDER       = "#555555";  // Medium grey border
+    static final String SHADOW       = "rgba(0,0,0,0.4)"; // Strong shadow
+
+    // Aliases for backward compatibility
+    static final String TEXT_PRI     = GREY_TEXT;
+    static final String TEXT_MUT     = GREY_MUT;
+    static final String GREEN_PRI    = BLUE_PRI;
+    static final String GREEN_BRIGHT = BLUE_BRIGHT;
+    static final String GREEN_LIGHT  = BLUE_LIGHT;
+    static final String GREEN_DARK   = BLUE_DARK;
+    static final String GOLD         = BLUE_LIGHT;
+    static final String RED          = "#ff6b6b";  // Keep alert red
+    static final String ORANGE       = BLUE_DARK;
+    static final String CYAN         = BLUE_BRIGHT;
+    static final String PURPLE       = BLUE_PRI;
 
     // ─── Gradient Styles ────────────────────────────────────────
-    static final String GRADIENT_BG = "-fx-background-color: radial-gradient(center 25% 10%, radius 90%, #16352f 0%, #0a1c18 45%, #071512 100%);";
-    static final String GRADIENT_CARD = "-fx-background-color: linear-gradient(to bottom right, #173a33 0%, #112c27 55%, #0d2320 100%);";
-    static final String GRADIENT_BUTTON = "-fx-background-color: linear-gradient(to right, #1f8a6d 0%, #44c39a 100%);";
-    static final String GRADIENT_BUTTON_HOVER = "-fx-background-color: linear-gradient(to right, #ffd166 0%, #7ef0bf 100%);";
-    static final String GRADIENT_PANEL = "-fx-background-color: linear-gradient(to bottom right, #112a25 0%, #0d201c 50%, #0a1714 100%);";
+    static final String GRADIENT_BG = "-fx-background-color: radial-gradient(center 25% 10%, radius 90%, #3a3a3a 0%, #2a2a2a 45%, #1a1a1a 100%);";
+    static final String GRADIENT_CARD = "-fx-background-color: linear-gradient(to bottom right, #404040 0%, #353535 55%, #2a2a2a 100%);";
+    static final String GRADIENT_BUTTON = "-fx-background-color: linear-gradient(to right, #00aaff 0%, #00ffff 100%);";
+    static final String GRADIENT_BUTTON_HOVER = "-fx-background-color: linear-gradient(to right, #00ff88 0%, #ffaa00 100%);";
+    static final String GRADIENT_PANEL = "-fx-background-color: linear-gradient(to bottom right, #3a3a3a 0%, #2a2a2a 50%, #1f1f1f 100%);";
 
     // ─── Application State ─────────────────────────────────────
     // These fields represent the current in-memory simulation that the screens display.
@@ -60,6 +69,14 @@ public class AgriTwinZM extends javafx.application.Application {
     int  currentMonth = 1, simYear = 2026, totalMonths = 0;
     double currentFoodSecurityScore = 74.0;
     double currentNutritionRetention = 100.0;
+    double baselineMaizePrice = 2500.0;
+    double baselineTomatoPrice = 150.0;
+    PolicyEngine.PolicySnapshot currentPolicySnapshot;
+    double currentPolicyStockInput = 1200.0;
+    double currentPolicySurplusInput = 0.0;
+    double currentPolicyTomatoSpoilageRate = 0.0;
+    int currentPolicyTomatoDaysToMarket = 4;
+    int currentPolicyMaxStorageDays = Tomato.MAX_STORAGE_DAYS_OPEN;
 
     ArrayList<SupplyDemandEngine.SupplyResult> maizeHist  = new ArrayList<>();
     ArrayList<SupplyDemandEngine.SupplyResult> tomatoHist = new ArrayList<>();
@@ -67,8 +84,14 @@ public class AgriTwinZM extends javafx.application.Application {
     // ─── UI References ─────────────────────────────────────────
     StackPane contentArea;
     Label     statusLabel, monthBadge;
+    Label     topMaizePriceLabel, topTomatoPriceLabel, topMonthsLabel;
     // The active tab pane lets background actions reveal a results tab after work completes.
     TabPane   activeTabsPane;
+    SupplyDemandEngine.SupplyResult lastMaizeResult;
+    SupplyDemandEngine.SupplyResult lastTomatoResult;
+    double lastMaizeDemandInput = 0;
+    double lastTomatoDemandInput = 0;
+    double lastCombinedRevenue = 0;
 
     // ════════════════════════════════════════════════════════════
     public static void main(String[] args) { javafx.application.Application.launch(args); }
@@ -92,7 +115,7 @@ public class AgriTwinZM extends javafx.application.Application {
 
         stage.setScene(new Scene(root));
         stage.show();
-        showDashboard();
+        showOutputs();
     }
 
     // Default seed data used when the application starts or when no saved state exists.
@@ -101,8 +124,15 @@ public class AgriTwinZM extends javafx.application.Application {
                 1200, 1800, 13.5, 2500, 3.0, 5, false);
         tomato = new Tomato("Local Roma Tomato", "Roma", "Central Province",
                 400, 7, "open", 8.0, 150, 28.0, false);
+        baselineMaizePrice = maize.getPricePerTon();
+        baselineTomatoPrice = tomato.getMarketPricePerCrate();
         currentFoodSecurityScore = engine.estimateFoodSecurityScore(maize, tomato);
         currentNutritionRetention = 100.0;
+        currentPolicyTomatoDaysToMarket = Math.min(4, tomato.getShelfLife());
+        currentPolicyMaxStorageDays = tomato.getStorageType().equalsIgnoreCase("cold")
+                ? Tomato.MAX_STORAGE_DAYS_COLD : Tomato.MAX_STORAGE_DAYS_OPEN;
+        updateCurrentPolicySnapshot(0.0, maize.getCurrentStock(), 0.0,
+                currentPolicyTomatoDaysToMarket, currentPolicyMaxStorageDays);
     }
 
     // ════════════════════════════════════════════════════════════
@@ -189,13 +219,13 @@ public class AgriTwinZM extends javafx.application.Application {
 
         monthBadge = lbl(getMonthName(currentMonth)+" "+simYear, "Verdana", 12, GREEN_BRIGHT, true);
         Label sep1 = lbl("|", "Verdana", 14, BORDER, false);
-        Label mz = lbl(String.format("Maize ZMW %.0f/t", maize.getPricePerTon()), "Verdana", 11, GOLD, false);
+        topMaizePriceLabel = lbl(String.format("Maize ZMW %.0f/t", maize.getPricePerTon()), "Verdana", 11, GOLD, false);
         Label sep2 = lbl("|", "Verdana", 14, BORDER, false);
-        Label tm = lbl(String.format("Tomato ZMW %.0f/cr", tomato.getMarketPricePerCrate()), "Verdana", 11, GOLD, false);
+        topTomatoPriceLabel = lbl(String.format("Tomato ZMW %.0f/cr", tomato.getMarketPricePerCrate()), "Verdana", 11, GOLD, false);
         Label sep3 = lbl("|", "Verdana", 14, BORDER, false);
-        Label mo = lbl("Months: " + totalMonths, "Verdana", 11, TEXT_MUT, false);
+        topMonthsLabel = lbl("Months: " + totalMonths, "Verdana", 11, TEXT_MUT, false);
 
-        bar.getChildren().addAll(logo, title, sp, mz, sep2, tm, sep3, monthBadge, sep1, mo);
+        bar.getChildren().addAll(logo, title, sp, topMaizePriceLabel, sep2, topTomatoPriceLabel, sep3, monthBadge, sep1, topMonthsLabel);
         return bar;
     }
 
@@ -238,7 +268,28 @@ public class AgriTwinZM extends javafx.application.Application {
 
         for (int i = 0; i < items.length; i++) {
             final int idx = i;
-            Button btn = navBtn(items[i][0] + "  " + items[i][1], () -> actions[idx].run());
+            String displayLabel = switch (idx) {
+                case 0 -> "Inputs";
+                case 1 -> "Outputs";
+                case 5 -> "Policy";
+                case 6 -> "Charts";
+                case 7 -> "Reports";
+                case 8 -> "Scenarios";
+                default -> null;
+            };
+            Runnable displayAction = switch (idx) {
+                case 0 -> this::showInputs;
+                case 1 -> this::showOutputs;
+                case 5 -> this::showPolicy;
+                case 6 -> this::showCharts;
+                case 7 -> this::showReports;
+                case 8 -> this::showScenariosRefined;
+                default -> null;
+            };
+            if (displayLabel == null || displayAction == null) {
+                continue;
+            }
+            Button btn = navBtn(displayLabel, displayAction);
             sb.getChildren().add(btn);
         }
 
@@ -249,9 +300,7 @@ public class AgriTwinZM extends javafx.application.Application {
         dataLabel.setPadding(new Insets(8, 8, 4, 8));
         sb.getChildren().add(dataLabel);
         // Keep persistence actions routed through dedicated helpers so the UI code stays small.
-        sb.getChildren().add(navBtn("⬇  Save Simulation", this::saveSimulationToFile));
-        sb.getChildren().add(navBtn("⬆  Load Simulation", this::loadSimulationFromFile));
-        sb.getChildren().add(navBtn("▦  Save to Database", this::saveSimulationToDatabase));
+        sb.getChildren().add(navBtn("⬇  Save to Database", this::saveSimulationToDatabase));
         sb.getChildren().add(navBtn("⬆  Load from Database", this::loadSimulationFromDatabase));
         sb.getChildren().add(navBtn("◧  View Database", this::showDatabaseWindow));
         return sb;
@@ -301,11 +350,18 @@ public class AgriTwinZM extends javafx.application.Application {
     void applyLoadedState(SimulationDataManager.SimulationState state) {
         maize = state.maize;
         tomato = state.tomato;
+        baselineMaizePrice = maize.getPricePerTon();
+        baselineTomatoPrice = tomato.getMarketPricePerCrate();
         currentMonth = state.month;
         totalMonths = Math.max(0, state.month - 1);
         currentFoodSecurityScore = engine.estimateFoodSecurityScore(maize, tomato);
         currentNutritionRetention = tomato.nutritionalRetention(Math.min(1, tomato.getShelfLife()));
-        showDashboard();
+        currentPolicyTomatoDaysToMarket = Math.min(4, tomato.getShelfLife());
+        currentPolicyMaxStorageDays = tomato.getStorageType().equalsIgnoreCase("cold")
+                ? Tomato.MAX_STORAGE_DAYS_COLD : Tomato.MAX_STORAGE_DAYS_OPEN;
+        updateCurrentPolicySnapshot(0.0, maize.getCurrentStock(), 0.0,
+                currentPolicyTomatoDaysToMarket, currentPolicyMaxStorageDays);
+        showOutputs();
     }
 
     void alertLoadedState(String title, SimulationDataManager.SimulationState state) {
@@ -327,7 +383,7 @@ public class AgriTwinZM extends javafx.application.Application {
                 productionVolume,
                 maize.getStorageCapacity(),
                 maize.getMoistureLevel(),
-                maize.getPricePerTon(),
+                baselineMaizePrice,
                 maize.getLossPercentagePerMonth(),
                 maize.getHarvestMonth(),
                 maize.isOrganicCertified());
@@ -345,7 +401,7 @@ public class AgriTwinZM extends javafx.application.Application {
                 tomato.getShelfLife(),
                 tomato.getStorageType(),
                 tomato.getSpoilageRate(),
-                tomato.getMarketPricePerCrate(),
+                baselineTomatoPrice,
                 tomato.getTemperatureCelsius(),
                 tomato.isGreenhouse());
     }
@@ -363,6 +419,190 @@ public class AgriTwinZM extends javafx.application.Application {
                 nutritionRetention,
                 maizeScenarioPrice,
                 tomatoScenarioPrice);
+    }
+
+    void refreshTopBarMetrics() {
+        if (topMaizePriceLabel != null) {
+            topMaizePriceLabel.setText(String.format("Maize ZMW %.0f/t", maize.getPricePerTon()));
+        }
+        if (topTomatoPriceLabel != null) {
+            topTomatoPriceLabel.setText(String.format("Tomato ZMW %.0f/cr", tomato.getMarketPricePerCrate()));
+        }
+        if (topMonthsLabel != null) {
+            topMonthsLabel.setText("Months: " + totalMonths);
+        }
+        if (monthBadge != null) {
+            monthBadge.setText(getMonthName(currentMonth)+" "+simYear);
+        }
+    }
+
+    void applySimulationOutputs(Maize scenarioMaize, Tomato scenarioTomato,
+                                SupplyDemandEngine.SupplyResult maizeResult,
+                                SupplyDemandEngine.SupplyResult tomatoResult,
+                                double finalMaizePrice, double finalTomatoPrice,
+                                double stockAfterLoss,
+                                double maizeDemand, double tomatoDemand,
+                                double combinedRevenue) {
+        maize.setProductionVolume(scenarioMaize.getProductionVolume());
+        maize.setCurrentStock(stockAfterLoss);
+        maize.setPricePerTon(finalMaizePrice);
+
+        tomato.setProductionVolume(scenarioTomato.getProductionVolume());
+        tomato.setMarketPricePerCrate(finalTomatoPrice);
+        tomato.setStorageType(scenarioTomato.getStorageType());
+
+        lastMaizeResult = maizeResult;
+        lastTomatoResult = tomatoResult;
+        lastMaizeDemandInput = maizeDemand;
+        lastTomatoDemandInput = tomatoDemand;
+        lastCombinedRevenue = combinedRevenue;
+
+        refreshTopBarMetrics();
+    }
+
+    void updateCurrentPolicySnapshot(double maizeBalance, double stock, double tomatoSpoilageRate,
+                                     int tomatoDaysToMarket, int maxStorageDays) {
+        currentPolicyStockInput = stock;
+        currentPolicySurplusInput = maizeBalance;
+        currentPolicyTomatoSpoilageRate = tomatoSpoilageRate;
+        currentPolicyTomatoDaysToMarket = tomatoDaysToMarket;
+        currentPolicyMaxStorageDays = maxStorageDays;
+        currentPolicySnapshot = new PolicyEngine(
+                Maize.FRA_RESERVE_THRESHOLD,
+                Maize.EXPORT_RESTRICTION_THRESHOLD,
+                0.25,
+                maxStorageDays
+        ).evaluatePolicies(maizeBalance, stock, tomatoSpoilageRate, tomatoDaysToMarket, maxStorageDays);
+    }
+
+    void applyPolicyCheckState(double stock, double surplus) {
+        double normalizedStock = Math.max(0.0, stock);
+        double actualSurplus = Math.max(0.0, surplus);
+        double actualShortage = Math.max(0.0, -surplus);
+        maize.setCurrentStock(normalizedStock);
+        updateCurrentPolicySnapshot(
+                surplus,
+                normalizedStock,
+                currentPolicyTomatoSpoilageRate,
+                currentPolicyTomatoDaysToMarket,
+                currentPolicyMaxStorageDays
+        );
+
+        if (lastMaizeResult != null) {
+            double supply = lastMaizeResult.supply;
+            double demand = Math.max(0.0, supply - surplus);
+            double waste = Math.max(0.0, actualSurplus - maize.getStorageCapacity());
+            double revenue = Math.min(supply, demand) * lastMaizeResult.adjustedPrice;
+            String marketStatus = surplus > 0 ? "OVERSUPPLY" : surplus < 0 ? "SHORTAGE" : "BALANCED";
+            lastMaizeResult = new SupplyDemandEngine.SupplyResult(
+                    lastMaizeResult.commodity,
+                    supply,
+                    demand,
+                    actualSurplus,
+                    actualShortage,
+                    waste,
+                    revenue,
+                    lastMaizeResult.adjustedPrice,
+                    lastMaizeResult.priceChangePct,
+                    marketStatus
+            );
+            lastMaizeDemandInput = demand;
+        }
+
+        double tomatoRevenue = 0.0;
+        if (lastTomatoResult != null) {
+            double soldTomatoTons = Math.min(lastTomatoResult.supply,
+                    (lastTomatoResult.demand * Tomato.KG_PER_CRATE) / 1000.0);
+            tomatoRevenue = tomato.calculateCrates(soldTomatoTons) * lastTomatoResult.adjustedPrice;
+        }
+
+        if (lastMaizeResult != null) {
+            lastCombinedRevenue = lastMaizeResult.revenue + tomatoRevenue;
+        }
+
+        if (lastMaizeResult != null && lastTomatoResult != null) {
+            currentFoodSecurityScore = engine.calculateFoodSecurityScore(
+                    lastMaizeResult,
+                    lastTomatoResult,
+                    normalizedStock,
+                    currentNutritionRetention,
+                    maize.getPricePerTon(),
+                    tomato.getMarketPricePerCrate()
+            );
+        } else {
+            currentFoodSecurityScore = engine.estimateFoodSecurityScore(maize, tomato);
+        }
+
+        refreshTopBarMetrics();
+    }
+
+    void runSimulationScenario(String maizeDemandText, String tomatoDemandText, String daysText,
+                               double yieldMultiplier, double priceMultiplier) {
+        try {
+            double md = Double.parseDouble(maizeDemandText);
+            double td = Double.parseDouble(tomatoDemandText);
+            int d = Integer.parseInt(daysText);
+            if (md < 0 || td < 0) {
+                alert("Input Error", "Demand values cannot be negative.");
+                return;
+            }
+            if (d < 1 || d > tomato.getShelfLife()) {
+                alert("Input Error", "Days before market must be between 1 and " + tomato.getShelfLife() + ".");
+                return;
+            }
+
+            Maize scenarioMaize = copyMaizeForScenario(maize.getProductionVolume() * yieldMultiplier);
+            Tomato scenarioTomato = copyTomatoForScenario(tomato.getProductionVolume() * yieldMultiplier);
+            SupplyDemandEngine.SupplyResult mr = engine.calculateMaize(scenarioMaize, md);
+            SupplyDemandEngine.SupplyResult tr = engine.calculateTomato(scenarioTomato, td, d);
+
+            double adjMzPrice = mr.adjustedPrice * priceMultiplier;
+            double adjTmPrice = tr.adjustedPrice * priceMultiplier;
+            double soldMaizeTons = Math.min(mr.supply, mr.demand);
+            double soldTomatoTons = Math.min(tr.supply, (tr.demand * Tomato.KG_PER_CRATE) / 1000.0);
+            double adjMzRevenue = soldMaizeTons * adjMzPrice;
+            double adjTmRevenue = scenarioTomato.calculateCrates(soldTomatoTons) * adjTmPrice;
+            double stock = calculateMaizeReserveAfterDemandAndLoss(scenarioMaize, md);
+            double nutrition = scenarioTomato.nutritionalRetention(d);
+
+            updateFoodSecurityState(mr, tr, stock, nutrition, adjMzPrice, adjTmPrice);
+            applySimulationOutputs(scenarioMaize, scenarioTomato, mr, tr, adjMzPrice, adjTmPrice, stock, md, td, adjMzRevenue + adjTmRevenue);
+            double maizeBalance = mr.surplus - mr.shortage;
+            double tomatoSpoilageRate = tr.supply <= 0 ? 0.0 : Math.min(1.0, tr.waste / Math.max(tr.supply, 1.0));
+            int maxStorageDays = tomato.getStorageType().equalsIgnoreCase("cold")
+                    ? Tomato.MAX_STORAGE_DAYS_COLD : Tomato.MAX_STORAGE_DAYS_OPEN;
+            updateCurrentPolicySnapshot(maizeBalance, stock, tomatoSpoilageRate, d, maxStorageDays);
+
+            maizeHist.add(mr);
+            tomatoHist.add(tr);
+            maize.recordSnapshot(getMonthName(currentMonth).substring(0, 3));
+            tomato.recordSnapshot(getMonthName(currentMonth).substring(0, 3));
+
+            totalMonths++;
+            currentMonth++;
+            if (currentMonth > 12) {
+                currentMonth = 1;
+                simYear++;
+            }
+            refreshTopBarMetrics();
+            status("Simulation complete. Outputs were updated.");
+            SimulationDataManager.appendLog("SIM", "Revenue ZMW " + fmt2(adjMzRevenue + adjTmRevenue));
+            showOutputs();
+        } catch (NumberFormatException ex) {
+            alert("Input Error", "Please enter valid numbers in all fields.");
+        } catch (Exception ex) {
+            alert("Simulation Error", "The simulation could not complete: " + ex.getMessage());
+        }
+    }
+
+    double calculateMaizeReserveAfterDemandAndLoss(Maize scenarioMaize, double maizeDemand) {
+        double soldQuantity = Math.min(scenarioMaize.getProductionVolume(), Math.max(maizeDemand, 0));
+        double remainingBeforeLoss = Math.max(0, scenarioMaize.getProductionVolume() - soldQuantity);
+        double effectiveLoss = scenarioMaize.getLossPercentagePerMonth();
+        if (scenarioMaize.getMoistureLevel() > Maize.MAX_SAFE_MOISTURE_LEVEL) {
+            effectiveLoss += (scenarioMaize.getMoistureLevel() - Maize.MAX_SAFE_MOISTURE_LEVEL) * 1.5;
+        }
+        return remainingBeforeLoss - (remainingBeforeLoss * (effectiveLoss / 100.0));
     }
 
     Button navBtn(String text, Runnable action) {
@@ -401,13 +641,32 @@ public class AgriTwinZM extends javafx.application.Application {
     //  DASHBOARD
     // ════════════════════════════════════════════════════════════
     void showDashboard() {
+        showOutputs();
+    }
+
+    void showOutputs() {
         TabPane tabs = new TabPane();
         tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
         tabs.setStyle("-fx-background-color:transparent;");
         tabs.getTabs().addAll(
-            new Tab("Overview", buildDashboardOverviewTab()),
-            new Tab("Storage & Quality", buildDashboardQualityTab()),
-            new Tab("Trend Analysis", buildDashboardTrendTab())
+            new Tab("Dashboard", buildDashboardOverviewTab()),
+            new Tab("Supply & Revenue", buildOutputsSupplyTab()),
+            new Tab("Storage & Loss", buildStorageLossOutputTab()),
+            new Tab("Basic Policy Output", buildOutputsPolicyTab())
+        );
+        tabs.getSelectionModel().selectFirst();
+        setContent(tabs);
+    }
+
+    void showInputs() {
+        TabPane tabs = new TabPane();
+        tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
+        tabs.setStyle("-fx-background-color:transparent;");
+        tabs.getTabs().addAll(
+            new Tab("Monthly Production Inputs", buildCommodityInputsTab()),
+            new Tab("Supply-Demand Inputs", buildMarketInputsTab()),
+            new Tab("Basic Policy Simulation", buildPolicyInputTab()),
+            new Tab("Save & Load", buildPersistenceInputsTab())
         );
         tabs.getSelectionModel().selectFirst();
         setContent(tabs);
@@ -501,6 +760,43 @@ public class AgriTwinZM extends javafx.application.Application {
         return scroll;
     }
 
+    Node buildStorageLossOutputTab() {
+        VBox c = new VBox(18);
+        c.setPadding(new Insets(16));
+        c.getChildren().add(pageHeader("Storage & Loss", "View maize storage loss and tomato spoilage clearly in one output place"));
+
+        VBox mCard = card("Maize Storage Loss");
+        HBox mCtrl = new HBox(12); mCtrl.setAlignment(Pos.CENTER_LEFT);
+        Label mLbl = lbl("Months:", "Verdana", 11, TEXT_PRI, false);
+        Slider mSl = new Slider(1,12,6); mSl.setShowTickLabels(true); mSl.setMajorTickUnit(3);
+        Label mVal = lbl("6 months", "Verdana", 11, GREEN_BRIGHT, true);
+        mSl.valueProperty().addListener((o,ov,nv)->mVal.setText((int)nv.doubleValue()+" months"));
+        mCtrl.getChildren().addAll(mLbl, mSl, mVal);
+        TableView<double[]> mTable = lossTable("Month","Remaining (tons)","Loss (tons)","Cumul. %");
+        Button mCalc = primaryBtn("Calculate Maize Losses");
+        mCalc.setOnAction(e -> populateMaizeLossTable(mTable, (int) mSl.getValue()));
+        populateMaizeLossTable(mTable, (int) mSl.getValue());
+        mCard.getChildren().addAll(mCtrl, mCalc, mTable);
+
+        VBox tCard = card("Tomato Spoilage");
+        HBox tCtrl = new HBox(12); tCtrl.setAlignment(Pos.CENTER_LEFT);
+        Label tLbl = lbl("Days before sale:", "Verdana", 11, TEXT_PRI, false);
+        Slider tSl = new Slider(1, tomato.getShelfLife(), Math.min(4, tomato.getShelfLife()));
+        tSl.setShowTickLabels(true); tSl.setMajorTickUnit(1);
+        Label tVal = lbl(Math.min(4, tomato.getShelfLife()) + " days", "Verdana", 11, GREEN_BRIGHT, true);
+        tSl.valueProperty().addListener((o,ov,nv)->tVal.setText((int)nv.doubleValue()+" days"));
+        tCtrl.getChildren().addAll(tLbl, tSl, tVal);
+        TableView<double[]> tTable = lossTable("Day","Remaining (tons)","Daily Loss (t)","Nutrition %");
+        Button tCalc = primaryBtn("Calculate Tomato Spoilage");
+        tCalc.setOnAction(e -> populateTomatoLossTable(tTable, (int) tSl.getValue()));
+        populateTomatoLossTable(tTable, (int) tSl.getValue());
+        tCard.getChildren().addAll(tCtrl, tCalc, tTable);
+
+        ScrollPane scroll = styledScroll();
+        scroll.setContent(new VBox(18, mCard, tCard));
+        return scroll;
+    }
+
     Node buildDashboardTrendTab() {
         VBox c = new VBox(18); c.setPadding(new Insets(16));
         c.getChildren().add(pageHeader("Trend Analysis", "Revenue, supply and storage trends"));
@@ -536,6 +832,299 @@ public class AgriTwinZM extends javafx.application.Application {
         row.setAlignment(Pos.CENTER_LEFT);
         row.getChildren().addAll(lbl(label+":" ,"Verdana",11,TEXT_PRI,false), createProgressBar(value));
         return row;
+    }
+
+    Node buildCommodityInputsTab() {
+        VBox c = new VBox(18);
+        c.setPadding(new Insets(16));
+        c.getChildren().add(pageHeader("Monthly Production Inputs", "Enter maize and tomato production values for the current month"));
+
+        VBox maizeCard = card("Maize Monthly Inputs");
+        GridPane maizeGrid = new GridPane();
+        maizeGrid.setHgap(20);
+        maizeGrid.setVgap(12);
+        TextField maizeProd = field(fmt0(maize.getProductionVolume()), "tons");
+        TextField maizeCap = field(fmt0(maize.getStorageCapacity()), "tons");
+        TextField maizeMoist = field(fmt1(maize.getMoistureLevel()), "%");
+        TextField maizePrice = field(fmt0(maize.getPricePerTon()), "ZMW/ton");
+        TextField maizeLoss = field(fmt1(maize.getLossPercentagePerMonth()), "% per month");
+        maizeGrid.add(flbl("Production volume (tons):"), 0, 0); maizeGrid.add(maizeProd, 1, 0);
+        maizeGrid.add(flbl("Storage capacity (tons):"), 0, 1); maizeGrid.add(maizeCap, 1, 1);
+        maizeGrid.add(flbl("Moisture level (%):"), 0, 2); maizeGrid.add(maizeMoist, 1, 2);
+        maizeGrid.add(flbl("Price per ton:"), 0, 3); maizeGrid.add(maizePrice, 1, 3);
+        maizeGrid.add(flbl("Loss percentage per month:"), 0, 4); maizeGrid.add(maizeLoss, 1, 4);
+        maizeCard.getChildren().add(maizeGrid);
+
+        VBox tomatoCard = card("Tomato Monthly Inputs");
+        GridPane tomatoGrid = new GridPane();
+        tomatoGrid.setHgap(20);
+        tomatoGrid.setVgap(12);
+        TextField tomatoProd = field(fmt0(tomato.getProductionVolume()), "tons");
+        TextField tomatoShelf = field(String.valueOf(tomato.getShelfLife()), "days");
+        ComboBox<String> tomatoStorage = new ComboBox<>(FXCollections.observableArrayList("open", "cold"));
+        tomatoStorage.setValue(tomato.getStorageType());
+        tomatoStorage.setStyle("-fx-background-color:"+BG_DARK+";-fx-text-fill:"+TEXT_PRI+";");
+        TextField tomatoSpoilage = field(fmt1(tomato.getSpoilageRate()), "%");
+        TextField tomatoPrice = field(fmt0(tomato.getMarketPricePerCrate()), "ZMW/crate");
+        tomatoGrid.add(flbl("Production volume (tons):"), 0, 0); tomatoGrid.add(tomatoProd, 1, 0);
+        tomatoGrid.add(flbl("Shelf life (days):"), 0, 1); tomatoGrid.add(tomatoShelf, 1, 1);
+        tomatoGrid.add(flbl("Storage type:"), 0, 2); tomatoGrid.add(tomatoStorage, 1, 2);
+        tomatoGrid.add(flbl("Spoilage rate (%):"), 0, 3); tomatoGrid.add(tomatoSpoilage, 1, 3);
+        tomatoGrid.add(flbl("Market price per crate:"), 0, 4); tomatoGrid.add(tomatoPrice, 1, 4);
+        tomatoCard.getChildren().add(tomatoGrid);
+
+        HBox buttons = new HBox(12);
+        Button applyBtn = primaryBtn("Apply Inputs");
+        Button defaultsBtn = secondaryBtn("Load Defaults");
+        applyBtn.setOnAction(e -> {
+            try {
+                maize = new Maize(
+                        maize.getName(),
+                        maize.getVariety(),
+                        maize.getRegion(),
+                        Double.parseDouble(maizeProd.getText().trim()),
+                        Double.parseDouble(maizeCap.getText().trim()),
+                        Double.parseDouble(maizeMoist.getText().trim()),
+                        Double.parseDouble(maizePrice.getText().trim()),
+                        Double.parseDouble(maizeLoss.getText().trim()),
+                        maize.getHarvestMonth(),
+                        maize.isOrganicCertified());
+                tomato = new Tomato(
+                        tomato.getName(),
+                        tomato.getVariety(),
+                        tomato.getRegion(),
+                        Double.parseDouble(tomatoProd.getText().trim()),
+                        Integer.parseInt(tomatoShelf.getText().trim()),
+                        tomatoStorage.getValue(),
+                        Double.parseDouble(tomatoSpoilage.getText().trim()),
+                        Double.parseDouble(tomatoPrice.getText().trim()),
+                        25.0, // Default temperature
+                        tomato.isGreenhouse());
+                baselineMaizePrice = maize.getPricePerTon();
+                baselineTomatoPrice = tomato.getMarketPricePerCrate();
+                currentFoodSecurityScore = engine.estimateFoodSecurityScore(maize, tomato);
+                currentNutritionRetention = 100.0;
+                refreshTopBarMetrics();
+                status("Commodity inputs updated.");
+                alert("Inputs Updated", "The commodity input values were applied successfully.");
+            } catch (NumberFormatException ex) {
+                alert("Input Error", "Please enter valid numeric values for all commodity inputs.");
+            }
+        });
+        defaultsBtn.setOnAction(e -> {
+            loadDefaults();
+            refreshTopBarMetrics();
+            showInputs();
+            status("Default inputs reloaded.");
+        });
+        buttons.getChildren().addAll(applyBtn, defaultsBtn);
+
+        ScrollPane scroll = styledScroll();
+        scroll.setContent(new VBox(18, maizeCard, tomatoCard, buttons));
+        return scroll;
+    }
+
+    Node buildMarketInputsTab() {
+        VBox c = new VBox(18);
+        c.setPadding(new Insets(16));
+        c.getChildren().add(pageHeader("Supply-Demand Inputs", "Enter monthly demand and storage time, then run the supply-demand engine"));
+
+        VBox formCard = card("Supply-Demand Engine Inputs");
+        GridPane g = new GridPane();
+        g.setHgap(20);
+        g.setVgap(12);
+        TextField mzDem = field("1100", "tons");
+        TextField tmDem = field("18000", "crates");
+        TextField days = field("4", "days");
+        g.add(flbl("Maize market demand (tons):"), 0, 0); g.add(mzDem, 1, 0);
+        g.add(flbl("Tomato market demand (crates):"), 0, 1); g.add(tmDem, 1, 1);
+        g.add(flbl("Days tomatoes stay before sale:"), 0, 2); g.add(days, 1, 2);
+        formCard.getChildren().add(g);
+
+        Button runBtn = primaryBtn("Run Simulation");
+        runBtn.setOnAction(e -> runSimulationScenario(
+                mzDem.getText().trim(),
+                tmDem.getText().trim(),
+                days.getText().trim(),
+                1.0, // Default yield multiplier
+                1.0)); // Default price multiplier
+
+        ScrollPane scroll = styledScroll();
+        scroll.setContent(new VBox(18, formCard, runBtn));
+        return scroll;
+    }
+
+    Node buildPersistenceInputsTab() {
+        VBox c = new VBox(18);
+        c.setPadding(new Insets(16));
+        c.getChildren().add(pageHeader("Save & Load", "Manage saved simulation data from one input workspace"));
+
+        VBox fileCard = card("Text File Persistence");
+        Button saveFileBtn = primaryBtn("Save to agritwin_save.txt");
+        Button loadFileBtn = secondaryBtn("Load from agritwin_save.txt");
+        saveFileBtn.setOnAction(e -> saveSimulationToFile());
+        loadFileBtn.setOnAction(e -> loadSimulationFromFile());
+        fileCard.getChildren().addAll(saveFileBtn, loadFileBtn);
+
+        VBox dbCard = card("SQLite Persistence");
+        Label dbStatus = lbl("Database status: " + SimulationDataManager.getDatabaseStatus(), "Verdana", 11, TEXT_PRI, false);
+        Button saveDbBtn = primaryBtn("Save to Database");
+        Button loadDbBtn = secondaryBtn("Load from Database");
+        Button viewDbBtn = secondaryBtn("View Database Records");
+        saveDbBtn.setOnAction(e -> { saveSimulationToDatabase(); dbStatus.setText("Database status: " + SimulationDataManager.getDatabaseStatus()); });
+        loadDbBtn.setOnAction(e -> { loadSimulationFromDatabase(); dbStatus.setText("Database status: " + SimulationDataManager.getDatabaseStatus()); });
+        viewDbBtn.setOnAction(e -> showDatabaseWindow());
+        dbCard.getChildren().addAll(dbStatus, saveDbBtn, loadDbBtn, viewDbBtn);
+
+        ScrollPane scroll = styledScroll();
+        scroll.setContent(new VBox(18, fileCard, dbCard));
+        return scroll;
+    }
+
+    Node buildPolicyInputTab() {
+        VBox c = new VBox(18);
+        c.setPadding(new Insets(16));
+        c.getChildren().add(pageHeader("Basic Policy Simulation", "Run simple FRA reserve, export restriction, and maximum storage time checks using if-else rules"));
+
+        VBox simCard = card("Policy Inputs");
+        GridPane pg = new GridPane();
+        pg.setHgap(16);
+        pg.setVgap(12);
+        TextField stkF = field(String.valueOf((int) maize.getCurrentStock()), "tons");
+        TextField surF = field(lastMaizeResult == null ? "0" : fmt0(lastMaizeResult.surplus), "tons");
+        TextField daysF = field(String.valueOf(currentPolicyTomatoDaysToMarket), "days");
+        TextField maxDaysF = field(String.valueOf(currentPolicyMaxStorageDays), "days");
+        pg.add(flbl("Current maize stock (tons):"), 0, 0); pg.add(stkF, 1, 0);
+        pg.add(flbl("Current maize surplus (tons):"), 0, 1); pg.add(surF, 1, 1);
+        pg.add(flbl("Tomato days to market:"), 0, 2); pg.add(daysF, 1, 2);
+        pg.add(flbl("Maximum allowable storage days:"), 0, 3); pg.add(maxDaysF, 1, 3);
+
+        VBox resultsBox = new VBox(10);
+        resultsBox.setPadding(new Insets(8));
+        resultsBox.setStyle("-fx-background-color:"+BG_DARK+";");
+        updatePolicyResults(resultsBox, maize.getCurrentStock(), lastMaizeResult == null ? 0 : lastMaizeResult.surplus,
+                currentPolicyTomatoDaysToMarket, currentPolicyMaxStorageDays);
+
+        Button pBtn = primaryBtn("Run Basic Policy Simulation");
+        pBtn.setOnAction(e -> {
+            try {
+                double stk = Double.parseDouble(stkF.getText().trim());
+                double sur = Double.parseDouble(surF.getText().trim());
+                int days = Integer.parseInt(daysF.getText().trim());
+                int maxDays = Integer.parseInt(maxDaysF.getText().trim());
+                if (days < 0 || maxDays < 1) {
+                    alert("Error", "Days to market must be 0 or more, and maximum storage days must be at least 1.");
+                    return;
+                }
+                updatePolicyResults(resultsBox, stk, sur, days, maxDays);
+                currentPolicyTomatoDaysToMarket = days;
+                currentPolicyMaxStorageDays = maxDays;
+                updateCurrentPolicySnapshot(
+                        sur,
+                        stk,
+                        currentPolicyTomatoSpoilageRate,
+                        days,
+                        maxDays
+                );
+                applyPolicyCheckState(stk, sur);
+                status("Basic policy simulation completed with FRA, export, and storage-time rules.");
+                showOutputs();
+            } catch (NumberFormatException ex) {
+                alert("Error", "Please enter valid stock, surplus, and storage-time values.");
+            }
+        });
+        simCard.getChildren().addAll(pg, pBtn, resultsBox);
+
+        ScrollPane scroll = styledScroll();
+        scroll.setContent(new VBox(18, simCard));
+        return scroll;
+    }
+
+    Node buildOutputsSupplyTab() {
+        VBox c = new VBox(18);
+        c.setPadding(new Insets(16));
+        c.getChildren().add(pageHeader("Outputs", "All calculated supply, shortage, waste, revenue, and food security results"));
+
+        VBox latestCard = card("Latest Calculated Output");
+        if (lastMaizeResult == null || lastTomatoResult == null) {
+            latestCard.getChildren().add(lbl("No output yet. Run the simulation from the Inputs section first.",
+                    "Verdana", 11, TEXT_MUT, false));
+        } else {
+            latestCard.getChildren().addAll(
+                    lbl("Maize", "Verdana", 12, GREEN_BRIGHT, true),
+                    lbl("Supply: " + fmt2(lastMaizeResult.supply) + " t | Demand: " + fmt2(lastMaizeResult.demand)
+                                    + " t | Surplus: " + fmt2(lastMaizeResult.surplus) + " t | Shortage: "
+                                    + fmt2(lastMaizeResult.shortage) + " t | Waste: " + fmt2(lastMaizeResult.waste) + " t",
+                            "Verdana", 11, TEXT_PRI, false),
+                    lbl("Price: ZMW " + fmt2(lastMaizeResult.adjustedPrice) + " per ton | Revenue: ZMW "
+                                    + fmt2(Math.min(lastMaizeResult.supply, lastMaizeResult.demand) * lastMaizeResult.adjustedPrice),
+                            "Verdana", 11, TEXT_PRI, false),
+                    lbl("Tomato", "Verdana", 12, GREEN_BRIGHT, true),
+                    lbl("Supply: " + fmt2(lastTomatoResult.supply) + " t | Demand: " + fmt0(lastTomatoResult.demand)
+                                    + " crates | Surplus: " + fmt2(lastTomatoResult.surplus) + " t | Shortage: "
+                                    + fmt2(lastTomatoResult.shortage) + " t | Waste: " + fmt2(lastTomatoResult.waste) + " t",
+                            "Verdana", 11, TEXT_PRI, false),
+                    lbl("Price: ZMW " + fmt2(lastTomatoResult.adjustedPrice) + " per crate | Combined Revenue: ZMW "
+                                    + fmt2(lastCombinedRevenue),
+                            "Verdana", 11, TEXT_PRI, false)
+            );
+        }
+
+        HBox summary = kpiRow(
+                kpi("Food Security", fmt1(currentFoodSecurityScore) + "%", fsStatus(currentFoodSecurityScore), statusColor(fsStatus(currentFoodSecurityScore))),
+                kpi("Nutrition Retention", fmt1(currentNutritionRetention) + "%", "Tomato quality", GREEN_LIGHT),
+                kpi("FRA Status", maize.getFRAStatus(maize.getCurrentStock()), "Reserve check", statusColor(maize.getFRAStatus(maize.getCurrentStock()))),
+                kpi("Months Simulated", String.valueOf(totalMonths), "Completed runs", GREEN_BRIGHT)
+        );
+
+        ScrollPane scroll = styledScroll();
+        scroll.setContent(new VBox(18, latestCard, summary));
+        return scroll;
+    }
+
+    Node buildOutputsPolicyTab() {
+        VBox c = new VBox(18);
+        c.setPadding(new Insets(16));
+        c.getChildren().add(pageHeader("Policy & Security", "See the current reserve status, policy stance, and recommendations"));
+
+        if (currentPolicySnapshot == null) {
+            updateCurrentPolicySnapshot(0.0, maize.getCurrentStock(), 0.0,
+                    Math.min(4, tomato.getShelfLife()),
+                    tomato.getStorageType().equalsIgnoreCase("cold") ? Tomato.MAX_STORAGE_DAYS_COLD : Tomato.MAX_STORAGE_DAYS_OPEN);
+        }
+        PolicyEngine.PolicySnapshot snapshot = currentPolicySnapshot;
+
+        VBox stanceCard = card("Current Policy Snapshot");
+        stanceCard.getChildren().addAll(
+                lbl("Policy stance: " + snapshot.policyStance(), "Verdana", 12, statusColor(snapshot.policyStance()), true),
+                lbl(snapshot.headline(), "Verdana", 11, TEXT_PRI, false),
+                lbl("FRA status: " + maize.getFRAStatus(currentPolicyStockInput) + " | Reserve stock used: " + fmt2(currentPolicyStockInput) + " t",
+                        "Verdana", 11, TEXT_PRI, false),
+                lbl("Maize balance used in policy simulation: " +
+                        (currentPolicySurplusInput > 0 ? fmt2(currentPolicySurplusInput) + " t surplus"
+                                : currentPolicySurplusInput < 0 ? fmt2(-currentPolicySurplusInput) + " t shortage"
+                                : "Balanced"),
+                        "Verdana", 11, TEXT_PRI, false),
+                lbl("Food security: " + fsStatus(currentFoodSecurityScore) + " (" + fmt1(currentFoodSecurityScore) + "%)",
+                        "Verdana", 11, TEXT_PRI, false)
+        );
+
+        VBox recCard = card("Current Recommendations");
+        String[] recs = recommendations(
+                lastMaizeResult != null ? lastMaizeResult : new SupplyDemandEngine.SupplyResult("MAIZE", maize.getProductionVolume(), 0, 0, 0, 0, 0, maize.getPricePerTon(), 0, "BALANCED"),
+                lastTomatoResult != null ? lastTomatoResult : new SupplyDemandEngine.SupplyResult("TOMATO", tomato.getProductionVolume(), 0, 0, 0, 0, 0, tomato.getMarketPricePerCrate(), 0, "BALANCED"),
+                maize.getCurrentStock(),
+                currentNutritionRetention
+        ).split("\n");
+        for (String rec : recs) {
+            if (!rec.trim().isEmpty()) {
+                recCard.getChildren().add(lbl(rec.replace("  â€¢ ", "").trim(), "Verdana", 11, TEXT_PRI, false));
+            }
+        }
+
+        ScrollPane scroll = styledScroll();
+        scroll.setContent(new VBox(18, stanceCard, recCard));
+        return scroll;
     }
 
     // ════════════════════════════════════════════════════════════
@@ -621,15 +1210,23 @@ public class AgriTwinZM extends javafx.application.Application {
 
                 // 4. Apply the what-if price slider after the market engine has produced a base price.
                 double adjMzPrice = mr.adjustedPrice * priceMultiplier;
-                double adjMzRevenue = mr.supply * adjMzPrice;
                 double adjTmPrice = tr.adjustedPrice * priceMultiplier;
-                double adjTmRevenue = tr.supply * adjTmPrice;
-                double stock      = scenarioMaize.simulateStorageLoss(1);
+                double soldMaizeTons = Math.min(mr.supply, mr.demand);
+                double soldTomatoTons = Math.min(tr.supply, (tr.demand * Tomato.KG_PER_CRATE) / 1000.0);
+                double adjMzRevenue = soldMaizeTons * adjMzPrice;
+                double adjTmRevenue = scenarioTomato.calculateCrates(soldTomatoTons) * adjTmPrice;
+                double stock      = calculateMaizeReserveAfterDemandAndLoss(scenarioMaize, md);
                 double nutrition  = scenarioTomato.nutritionalRetention(d);
 
                 // 5. Update the food security state with the latest scenario-sensitive values.
                 updateFoodSecurityState(mr, tr, stock, nutrition, adjMzPrice, adjTmPrice);
                 double fsScore    = currentFoodSecurityScore;
+                applySimulationOutputs(scenarioMaize, scenarioTomato, mr, tr, adjMzPrice, adjTmPrice, stock, md, td, adjMzRevenue + adjTmRevenue);
+                double maizeBalance = mr.surplus - mr.shortage;
+                double tomatoSpoilageRate = tr.supply <= 0 ? 0.0 : Math.min(1.0, tr.waste / Math.max(tr.supply, 1.0));
+                int maxStorageDays = tomato.getStorageType().equalsIgnoreCase("cold")
+                        ? Tomato.MAX_STORAGE_DAYS_COLD : Tomato.MAX_STORAGE_DAYS_OPEN;
+                updateCurrentPolicySnapshot(maizeBalance, stock, tomatoSpoilageRate, d, maxStorageDays);
 
                 // 6. Keep result history for charts and reports.
                 maizeHist.add(mr); tomatoHist.add(tr);
@@ -675,13 +1272,10 @@ public class AgriTwinZM extends javafx.application.Application {
                 totalMonths++;
                 currentMonth++;
                 if (currentMonth > 12) { currentMonth = 1; simYear++; }
-                monthBadge.setText(getMonthName(currentMonth)+" "+simYear);
+                refreshTopBarMetrics();
                 status("Simulation complete. Month advanced to "+getMonthName(currentMonth));
-                SimulationDataManager.appendLog("SIM","Revenue ZMW "+fmt2(mr.revenue+tr.revenue));
-                // Jump to the results tab so the user sees output immediately after running.
-                if (activeTabsPane != null && activeTabsPane.getTabs().size() > 1) {
-                    activeTabsPane.getSelectionModel().select(1);
-                }
+                SimulationDataManager.appendLog("SIM","Revenue ZMW "+fmt2(adjMzRevenue + adjTmRevenue));
+                showDashboard();
             } catch (NumberFormatException ex) {
                 alert("Input Error", "Please enter valid numbers in all fields.");
             } catch (Exception ex) {
@@ -735,7 +1329,8 @@ public class AgriTwinZM extends javafx.application.Application {
         upd.setOnAction(e -> {
             try {
                 maize.setProductionVolume(Double.parseDouble(prodF.getText()));
-                maize.setPricePerTon(Double.parseDouble(priceF.getText()));
+                baselineMaizePrice = Double.parseDouble(priceF.getText());
+                maize.setPricePerTon(baselineMaizePrice);
                 maize.setMoistureLevel(Double.parseDouble(moistF.getText()));
                 maize.setStorageCapacity(Double.parseDouble(storF.getText()));
                 status("Maize data updated."); showMaize();
@@ -787,7 +1382,8 @@ public class AgriTwinZM extends javafx.application.Application {
         upd.setOnAction(e -> {
             try {
                 tomato.setProductionVolume(Double.parseDouble(tpF.getText()));
-                tomato.setMarketPricePerCrate(Double.parseDouble(tprF.getText()));
+                baselineTomatoPrice = Double.parseDouble(tprF.getText());
+                tomato.setMarketPricePerCrate(baselineTomatoPrice);
                 tomato.setStorageType(storSel.getValue());
                 status("Tomato data updated."); showTomato();
             } catch (NumberFormatException ex) { alert("Error","Invalid input."); }
@@ -873,9 +1469,9 @@ public class AgriTwinZM extends javafx.application.Application {
         VBox simCard = card("Custom Policy Check");
         GridPane pg = new GridPane(); pg.setHgap(16); pg.setVgap(12);
         TextField stkF = field(String.valueOf((int)maize.getCurrentStock()), "tons");
-        TextField surF = field("0", "tons");
+        TextField surF = field(fmt0(currentPolicySurplusInput), "tons");
         pg.add(flbl("Current Maize Stock (tons):"), 0,0); pg.add(stkF, 1,0);
-        pg.add(flbl("Surplus (tons):"),             0,1); pg.add(surF, 1,1);
+        pg.add(flbl("Maize balance (tons):"),      0,1); pg.add(surF, 1,1);
         
         // Results will show in modern card layout instead of console text
         VBox resultsBox = new VBox(10);
@@ -883,15 +1479,17 @@ public class AgriTwinZM extends javafx.application.Application {
         resultsBox.setStyle("-fx-background-color:"+BG_DARK+";");
         
         // Show current policy status by default
-        updatePolicyResults(resultsBox, maize.getCurrentStock(), 0);
+        updatePolicyResults(resultsBox, maize.getCurrentStock(), currentPolicySurplusInput);
         
         Button pBtn = primaryBtn("Run Custom Policy Check");
         pBtn.setOnAction(e -> {
             try {
-                double stk = Double.parseDouble(stkF.getText());
-                double sur = Double.parseDouble(surF.getText());
+                double stk = Double.parseDouble(stkF.getText().trim());
+                double sur = Double.parseDouble(surF.getText().trim());
                 updatePolicyResults(resultsBox, stk, sur);
+                applyPolicyCheckState(stk, sur);
                 status("Custom policy check completed for " + stkF.getText() + " tons stock");
+                showPolicy();
             } catch (NumberFormatException ex) { alert("Error","Please enter valid numbers."); }
         });
         simCard.getChildren().addAll(pg, pBtn, resultsBox);
@@ -947,10 +1545,11 @@ public class AgriTwinZM extends javafx.application.Application {
         optRow1.getChildren().forEach(n -> HBox.setHgrow(n, Priority.ALWAYS));
 
         HBox optRow2 = new HBox(12);
+        Button consoleBtn = secondaryBtn("Print To Console");
         Button expBtn = secondaryBtn("⬇ Export .TXT");
         Button csvBtn = secondaryBtn("⬡ Export .CSV");
-        Label expNote = lbl("Latest report will be exported", "Verdana", 9, TEXT_MUT, false);
-        optRow2.getChildren().addAll(expBtn, csvBtn, expNote);
+        Label expNote = lbl("Monthly summary, total production, total waste, revenue, and food security are shown below", "Verdana", 9, TEXT_MUT, false);
+        optRow2.getChildren().addAll(consoleBtn, expBtn, csvBtn, expNote);
         optRow2.getChildren().forEach(n -> HBox.setHgrow(n, Priority.ALWAYS));
 
         optCard.getChildren().addAll(optRow1, optRow2);
@@ -974,77 +1573,49 @@ public class AgriTwinZM extends javafx.application.Application {
         }
         statsCard.getChildren().add(statContent);
 
-        genBtn.setOnAction(e -> showReportModal("Season Report"));
+        VBox monthlySummaryCard = card("Monthly Summary Report");
+        VBox monthlySummaryContent = new VBox(8);
+        monthlySummaryContent.getChildren().addAll(
+            lbl("Month: " + getMonthName(currentMonth) + " " + simYear, "Verdana", 11, GREEN_BRIGHT, true),
+            lbl("Maize Production: " + fmt2(maize.getProductionVolume()) + " tons", "Verdana", 11, TEXT_PRI, false),
+            lbl("Tomato Production: " + fmt2(tomato.getProductionVolume()) + " tons", "Verdana", 11, TEXT_PRI, false),
+            lbl("Food Security Indicator: " + fmt1(currentFoodSecurityScore) + "% (" + fsStatus(currentFoodSecurityScore) + ")", "Verdana", 11, TEXT_PRI, false)
+        );
+        if (currentPolicySnapshot != null) {
+            monthlySummaryContent.getChildren().add(
+                lbl("Policy Stance: " + currentPolicySnapshot.policyStance(), "Verdana", 11, TEXT_PRI, false)
+            );
+        }
+        if (lastMaizeResult != null && lastTomatoResult != null) {
+            monthlySummaryContent.getChildren().addAll(
+                lbl("Monthly Waste: " + fmt2(lastMaizeResult.waste + lastTomatoResult.waste) + " tons", "Verdana", 11, ORANGE, false),
+                lbl("Monthly Revenue: ZMW " + fmt2(lastCombinedRevenue), "Verdana", 11, GREEN_LIGHT, false)
+            );
+        } else {
+            monthlySummaryContent.getChildren().add(
+                lbl("Run a simulation to populate the latest monthly summary values.", "Verdana", 11, TEXT_MUT, false)
+            );
+        }
+        monthlySummaryCard.getChildren().add(monthlySummaryContent);
+
+        genBtn.setOnAction(e -> showReportModal("Monthly Summary Report"));
         histBtn.setOnAction(e -> showReportModal("Revenue History"));
         wstBtn.setOnAction(e -> showReportModal("Waste Analysis"));
+        consoleBtn.setOnAction(e -> {
+            String reportText = buildPrintableReportText();
+            if (reportText == null) { alert("Info","Generate a report first."); return; }
+            System.out.println(reportText);
+            status("Report printed to console.");
+            alert("Success","The report was printed to the console output.");
+        });
 
         expBtn.setOnAction(e -> {
-            if (maizeHist.isEmpty()) { alert("Info","Generate a report first."); return; }
+            String reportText = buildPrintableReportText();
+            if (reportText == null) { alert("Info","Generate a report first."); return; }
             try {
-                StringBuilder sb = new StringBuilder();
-                sb.append("╔════════════════════════════════════════════════════════════════╗\n");
-                sb.append("║                   AgriTwin-ZM SEASON REPORT                    ║\n");
-                sb.append("║          Zambian Agricultural Supply Chain Digital Twin        ║\n");
-                sb.append("╚════════════════════════════════════════════════════════════════╝\n\n");
-                sb.append("📋 REPORT DETAILS\n");
-                sb.append("─".repeat(65)).append("\n");
-                sb.append(String.format("  Generated Date    : %s\n", LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, dd MMMM yyyy"))));
-                sb.append(String.format("  Simulation Period : %d months\n", totalMonths));
-                sb.append(String.format("  Current Month     : %s %d\n\n", getMonthName(currentMonth), simYear));
-                double totRev = 0, totMzRev = 0, totTmRev = 0, totWaste = 0, totMzWaste = 0, totTmWaste = 0;
-                for (int i = 0; i < maizeHist.size(); i++) {
-                    totMzRev += maizeHist.get(i).revenue;
-                    totTmRev += tomatoHist.get(i).revenue;
-                    totRev += maizeHist.get(i).revenue + tomatoHist.get(i).revenue;
-                    totMzWaste += maizeHist.get(i).waste;
-                    totTmWaste += tomatoHist.get(i).waste;
-                    totWaste += maizeHist.get(i).waste + tomatoHist.get(i).waste;
-                }
-                sb.append("◉ FINANCIAL SUMMARY\n");
-                sb.append("─".repeat(65)).append("\n");
-                sb.append(String.format("  Total Revenue Generated    : ZMW %.2f\n", totRev));
-                sb.append(String.format("    ├─ Maize Revenue         : ZMW %.2f\n", totMzRev));
-                sb.append(String.format("    └─ Tomato Revenue        : ZMW %.2f\n\n", totTmRev));
-                sb.append("⚖️  WASTE & LOSS ANALYSIS\n");
-                sb.append("─".repeat(65)).append("\n");
-                sb.append(String.format("  Total Waste & Loss         : %.2f tons\n", totWaste));
-                sb.append(String.format("    ├─ Maize Loss            : %.2f tons\n", totMzWaste));
-                sb.append(String.format("    └─ Tomato Spoilage       : %.2f tons\n\n", totTmWaste));
-                sb.append("📈 MONTHLY BREAKDOWN\n");
-                sb.append("─".repeat(65)).append("\n");
-                sb.append(String.format("%-10s %-12s %-12s %-12s %-15s\n", "MONTH", "MZ SUPPLY", "TM SUPPLY", "WASTE", "REVENUE"));
-                sb.append("─".repeat(65)).append("\n");
-                for (int i = 0; i < maizeHist.size(); i++) {
-                    SupplyDemandEngine.SupplyResult mr = maizeHist.get(i);
-                    SupplyDemandEngine.SupplyResult tr = tomatoHist.get(i);
-                    int mo = (currentMonth - maizeHist.size() + i - 1 + 12) % 12 + 1;
-                    double combined = mr.revenue + tr.revenue;
-                    sb.append(String.format("%-10s %-12.1f %-12.1f %-12.2f ZMW %-10.0f\n",
-                            getMonthName(mo).substring(0,3),
-                            mr.supply,
-                            tr.supply,
-                            mr.waste + tr.waste,
-                            combined));
-                }
-                sb.append("─".repeat(65)).append("\n");
-                sb.append(String.format("%-10s TOTAL REVENUE: ZMW %.2f\n\n", "", totRev));
-                sb.append("💡 KEY INSIGHTS\n");
-                sb.append("─".repeat(65)).append("\n");
-                double avgMonthlyRev = totRev / Math.max(1, maizeHist.size());
-                double avgWaste = totWaste / Math.max(1, maizeHist.size());
-                sb.append(String.format("  • Average Monthly Revenue  : ZMW %.2f\n", avgMonthlyRev));
-                sb.append(String.format("  • Average Monthly Waste     : %.2f tons\n", avgWaste));
-                sb.append(String.format("  • Maize Contribution        : %.1f%% of total revenue\n", (totMzRev/totRev)*100));
-                sb.append(String.format("  • Tomato Contribution       : %.1f%% of total revenue\n", (totTmRev/totRev)*100));
-                sb.append(String.format("  • Waste Percentage          : %.1f%% of total production\n\n", 
-                        (totWaste / (maizeHist.size() * 2500 + tomatoHist.size() * 400)) * 100));
-                sb.append("═".repeat(65)).append("\n");
-                sb.append("Report generated by AgriTwin-ZM v1.0\n");
-                sb.append("Zambian Agricultural Supply Chain Management\n");
-                sb.append("═".repeat(65)).append("\n");
                 String fn = "AgriTwinZM_Report_"+LocalDate.now()+".txt";
                 java.io.FileWriter fw = new java.io.FileWriter(fn);
-                fw.write(sb.toString()); fw.close();
+                fw.write(reportText); fw.close();
                 status("✓ Report saved to "+fn);
                 alert("Success","Professional report exported to "+fn);
             } catch (java.io.IOException ex) { alert("Error","Export failed: "+ex.getMessage()); }
@@ -1061,12 +1632,218 @@ public class AgriTwinZM extends javafx.application.Application {
         });
 
         Tab optionsTab = new Tab("Options", new VBox(18, optCard));
-        VBox summaryBox = new VBox(18, statsCard);
+        Tab dashboardTab = new Tab("Reporting Dashboard", buildReportingDashboardTab());
+        VBox summaryBox = new VBox(18, monthlySummaryCard, statsCard);
         summaryBox.setPadding(new Insets(8));
         Tab summaryTab = new Tab("Summary", summaryBox);
-        optionsTab.setClosable(false); summaryTab.setClosable(false);
+        optionsTab.setClosable(false); dashboardTab.setClosable(false); summaryTab.setClosable(false);
 
-        setContent(buildTabbedScreen("▭  Reports", "Generate, view and save reports", optionsTab, summaryTab));
+        setContent(buildTabbedScreen("▭  Reports", "Generate, view and save reports", optionsTab, dashboardTab, summaryTab));
+    }
+
+    Node buildReportingDashboardTab() {
+        VBox c = new VBox(18);
+        c.setPadding(new Insets(16));
+        c.getChildren().add(pageHeader("Reporting Dashboard",
+                "Monthly summary report, total production, total waste, revenue generated, and food security indicator"));
+
+        double totalMaizeProduction = 0.0;
+        double totalTomatoProduction = 0.0;
+        double totalWaste = 0.0;
+        double totalRevenue = 0.0;
+        for (int i = 0; i < maizeHist.size(); i++) {
+            totalMaizeProduction += maizeHist.get(i).supply;
+            totalTomatoProduction += tomatoHist.get(i).supply;
+            totalWaste += maizeHist.get(i).waste + tomatoHist.get(i).waste;
+            totalRevenue += maizeHist.get(i).revenue + tomatoHist.get(i).revenue;
+        }
+        double totalProduction = totalMaizeProduction + totalTomatoProduction;
+        double monthlyWaste = (lastMaizeResult != null && lastTomatoResult != null)
+                ? lastMaizeResult.waste + lastTomatoResult.waste : 0.0;
+        double monthlyRevenue = lastCombinedRevenue;
+
+        HBox topRow = kpiRow(
+                kpi("Monthly Summary", getMonthName(currentMonth) + " " + simYear, "Current report month", GREEN_BRIGHT),
+                kpi("Total Production", fmt2(totalProduction) + " t", "Maize + tomato output", GREEN_LIGHT),
+                kpi("Total Waste", fmt2(totalWaste) + " t", "All recorded losses", ORANGE),
+                kpi("Revenue Generated", "ZMW " + fmt0(totalRevenue), "Total from all runs", GOLD)
+        );
+        HBox secondRow = kpiRow(
+                kpi("Food Security", fmt1(currentFoodSecurityScore) + "%", fsStatus(currentFoodSecurityScore), statusColor(fsStatus(currentFoodSecurityScore))),
+                kpi("Maize Production", fmt2(totalMaizeProduction) + " t", "Cumulative maize output", GREEN_DARK),
+                kpi("Tomato Production", fmt2(totalTomatoProduction) + " t", "Cumulative tomato output", GREEN_DARK),
+                kpi("Monthly Revenue", "ZMW " + fmt2(monthlyRevenue), "Latest monthly result", CYAN)
+        );
+
+        VBox monthlyCard = card("Monthly Summary Report");
+        monthlyCard.getChildren().addAll(
+                lbl("Month: " + getMonthName(currentMonth) + " " + simYear, "Verdana", 11, GREEN_BRIGHT, true),
+                lbl("Total production this view combines maize and tomato output in tons.", "Verdana", 11, TEXT_MUT, false),
+                lbl("Latest monthly waste: " + fmt2(monthlyWaste) + " tons", "Verdana", 11, ORANGE, false),
+                lbl("Latest monthly revenue: ZMW " + fmt2(monthlyRevenue), "Verdana", 11, GREEN_LIGHT, false),
+                lbl("Food security indicator: " + fmt1(currentFoodSecurityScore) + "% (" + fsStatus(currentFoodSecurityScore) + ")", "Verdana", 11, TEXT_PRI, false)
+        );
+        if (currentPolicySnapshot != null) {
+            monthlyCard.getChildren().add(
+                    lbl("Current policy stance: " + currentPolicySnapshot.policyStance(), "Verdana", 11, TEXT_PRI, false)
+            );
+        }
+
+        ScrollPane scroll = styledScroll();
+        scroll.setContent(new VBox(18, topRow, secondRow, monthlyCard));
+        return scroll;
+    }
+
+    String buildPrintableReportText() {
+        if (maizeHist.isEmpty()) return null;
+
+        double totRev = 0, totMzRev = 0, totTmRev = 0, totWaste = 0, totMzWaste = 0, totTmWaste = 0;
+        double totMzProduction = 0, totTmProduction = 0;
+        for (int i = 0; i < maizeHist.size(); i++) {
+            totMzRev += maizeHist.get(i).revenue;
+            totTmRev += tomatoHist.get(i).revenue;
+            totRev += maizeHist.get(i).revenue + tomatoHist.get(i).revenue;
+            totMzWaste += maizeHist.get(i).waste;
+            totTmWaste += tomatoHist.get(i).waste;
+            totWaste += maizeHist.get(i).waste + tomatoHist.get(i).waste;
+            totMzProduction += maizeHist.get(i).supply;
+            totTmProduction += tomatoHist.get(i).supply;
+        }
+        double totProduction = totMzProduction + totTmProduction;
+        double avgMonthlyRev = totRev / Math.max(1, maizeHist.size());
+        double avgWaste = totWaste / Math.max(1, maizeHist.size());
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("AGRI TWIN ZM REPORT\n");
+        sb.append("===================\n\n");
+        sb.append("Report details\n");
+        sb.append("--------------\n");
+        sb.append(String.format("Generated date   : %s\n", LocalDate.now().format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))));
+        sb.append(String.format("Simulation period: %d months\n", totalMonths));
+        sb.append(String.format("Current month    : %s %d\n\n", getMonthName(currentMonth), simYear));
+        sb.append("Summary\n");
+        sb.append("-------\n");
+        sb.append(String.format("Monthly summary report : %s %d\n", getMonthName(currentMonth), simYear));
+        sb.append(String.format("Total production       : %.2f tons\n", totProduction));
+        sb.append(String.format("Maize production       : %.2f tons\n", totMzProduction));
+        sb.append(String.format("Tomato production      : %.2f tons\n", totTmProduction));
+        sb.append(String.format("Total waste            : %.2f tons\n", totWaste));
+        sb.append(String.format("Revenue generated      : ZMW %.2f\n", totRev));
+        sb.append(String.format("Food security indicator: %s (%.1f%%)\n\n", fsStatus(currentFoodSecurityScore), currentFoodSecurityScore));
+        sb.append("Financial summary\n");
+        sb.append("-----------------\n");
+        sb.append(String.format("Total revenue : ZMW %.2f\n", totRev));
+        sb.append(String.format("Maize revenue : ZMW %.2f\n", totMzRev));
+        sb.append(String.format("Tomato revenue: ZMW %.2f\n\n", totTmRev));
+        sb.append("Waste and loss\n");
+        sb.append("--------------\n");
+        sb.append(String.format("Total waste     : %.2f tons\n", totWaste));
+        sb.append(String.format("Maize loss      : %.2f tons\n", totMzWaste));
+        sb.append(String.format("Tomato spoilage : %.2f tons\n\n", totTmWaste));
+        sb.append("Monthly breakdown\n");
+        sb.append("-----------------\n");
+        sb.append(String.format("%-10s %-12s %-12s %-12s %-15s\n", "Month", "Maize", "Tomato", "Waste", "Revenue"));
+        sb.append("-".repeat(65)).append("\n");
+        for (int i = 0; i < maizeHist.size(); i++) {
+            SupplyDemandEngine.SupplyResult mr = maizeHist.get(i);
+            SupplyDemandEngine.SupplyResult tr = tomatoHist.get(i);
+            int mo = (currentMonth - maizeHist.size() + i - 1 + 12) % 12 + 1;
+            double combined = mr.revenue + tr.revenue;
+            sb.append(String.format("%-10s %-12.1f %-12.1f %-12.2f ZMW %-10.0f\n",
+                    getMonthName(mo).substring(0,3),
+                    mr.supply,
+                    tr.supply,
+                    mr.waste + tr.waste,
+                    combined));
+        }
+        sb.append("-".repeat(65)).append("\n\n");
+        sb.append("Key indicators\n");
+        sb.append("--------------\n");
+        sb.append(String.format("Average monthly revenue : ZMW %.2f\n", avgMonthlyRev));
+        sb.append(String.format("Average monthly waste   : %.2f tons\n", avgWaste));
+        sb.append(String.format("Maize contribution      : %.1f%% of total revenue\n", totRev == 0 ? 0.0 : (totMzRev / totRev) * 100));
+        sb.append(String.format("Tomato contribution     : %.1f%% of total revenue\n", totRev == 0 ? 0.0 : (totTmRev / totRev) * 100));
+        sb.append(String.format("Waste percentage        : %.1f%% of total production\n",
+                totProduction == 0 ? 0.0 : (totWaste / totProduction) * 100));
+        sb.append(String.format("Food security indicator : %s (%.1f%%)\n", fsStatus(currentFoodSecurityScore), currentFoodSecurityScore));
+        return sb.toString();
+    }
+
+    Node buildFormulasTab() {
+        VBox c = new VBox(18);
+        c.setPadding(new Insets(16));
+        c.getChildren().add(pageHeader("Simple Mathematical Formulas",
+                "View the exact simple formulas used by AgriTwin-ZM for supply, waste, price, storage, and policy checks"));
+
+        VBox coreCard = card("Core Supply, Surplus, Shortage, and Revenue");
+        coreCard.getChildren().addAll(
+                lbl("Maize supply = maize production volume", "Verdana", 11, TEXT_PRI, false),
+                lbl("Maize surplus = max(0, supply - demand)", "Verdana", 11, TEXT_PRI, false),
+                lbl("Maize shortage = max(0, demand - supply)", "Verdana", 11, TEXT_PRI, false),
+                lbl("Maize waste = max(0, surplus - storage capacity)", "Verdana", 11, TEXT_PRI, false),
+                lbl("Maize revenue = min(supply, demand) x maize price", "Verdana", 11, TEXT_PRI, false),
+                lbl("Tomato demand in tons = demand in crates x 20 / 1000", "Verdana", 11, TEXT_PRI, false),
+                lbl("Tomato surplus = max(0, available supply - demand in tons)", "Verdana", 11, TEXT_PRI, false),
+                lbl("Tomato shortage = max(0, demand in tons - available supply)", "Verdana", 11, TEXT_PRI, false),
+                lbl("Tomato waste = spoilage loss + unsold surplus", "Verdana", 11, TEXT_PRI, false),
+                lbl("Tomato revenue = crates sold x tomato price", "Verdana", 11, TEXT_PRI, false),
+                lbl("Crates sold = (tons sold x 1000) / 20", "Verdana", 11, TEXT_PRI, false)
+        );
+
+        VBox priceCard = card("Price Adjustment Formulas");
+        priceCard.getChildren().addAll(
+                lbl("Maize oversupply ratio = surplus / supply", "Verdana", 11, TEXT_PRI, false),
+                lbl("Maize price drop = min(oversupply ratio x 0.10, 0.25)", "Verdana", 11, TEXT_PRI, false),
+                lbl("New maize price = old price x (1 - price drop)", "Verdana", 11, TEXT_PRI, false),
+                lbl("Maize shortage ratio = shortage / demand", "Verdana", 11, TEXT_PRI, false),
+                lbl("Maize price rise = min(shortage ratio x 0.10, 0.25)", "Verdana", 11, TEXT_PRI, false),
+                lbl("New maize price = old price x (1 + price rise)", "Verdana", 11, TEXT_PRI, false),
+                lbl("Tomato oversupply ratio = surplus / available supply", "Verdana", 11, TEXT_PRI, false),
+                lbl("Tomato price drop = min(oversupply ratio x 0.15, 0.25)", "Verdana", 11, TEXT_PRI, false),
+                lbl("New tomato price = old price x (1 - price drop)", "Verdana", 11, TEXT_PRI, false),
+                lbl("Tomato shortage ratio = shortage / demand in tons", "Verdana", 11, TEXT_PRI, false),
+                lbl("Tomato price rise = min(shortage ratio x 0.15, 0.25)", "Verdana", 11, TEXT_PRI, false),
+                lbl("New tomato price = old price x (1 + price rise)", "Verdana", 11, TEXT_PRI, false),
+                lbl("Final maize price stays between ZMW 1800 and ZMW 5000", "Verdana", 11, TEXT_PRI, false),
+                lbl("Final tomato price stays between ZMW 80 and ZMW 400", "Verdana", 11, TEXT_PRI, false),
+                lbl("Price change % = ((new price - old price) / old price) x 100", "Verdana", 11, TEXT_PRI, false)
+        );
+
+        VBox storageCard = card("Storage Loss, Spoilage, and Nutrition");
+        storageCard.getChildren().addAll(
+                lbl("Effective maize loss % = monthly loss %", "Verdana", 11, TEXT_PRI, false),
+                lbl("If maize moisture > 14.5, add (moisture - 14.5) x 1.5 to maize loss %", "Verdana", 11, TEXT_PRI, false),
+                lbl("Remaining maize next month = current maize - (current maize x effective loss % / 100)", "Verdana", 11, TEXT_PRI, false),
+                lbl("If tomato storage is cold, effective spoilage % = spoilage rate x 0.4", "Verdana", 11, TEXT_PRI, false),
+                lbl("If tomato storage is open, effective spoilage % = spoilage rate", "Verdana", 11, TEXT_PRI, false),
+                lbl("If open storage temperature > 30 C, add (temperature - 30) x 0.5 to spoilage %", "Verdana", 11, TEXT_PRI, false),
+                lbl("Remaining tomatoes next day = current tomatoes - (current tomatoes x effective spoilage % / 100)", "Verdana", 11, TEXT_PRI, false),
+                lbl("If cold storage, nutrition loss per day = 4%", "Verdana", 11, TEXT_PRI, false),
+                lbl("If open storage, nutrition loss per day = 11%", "Verdana", 11, TEXT_PRI, false),
+                lbl("Nutrition next day = current nutrition - (current nutrition x daily loss % / 100)", "Verdana", 11, TEXT_PRI, false)
+        );
+
+        VBox securityCard = card("Food Security, Forecast, and Policy Thresholds");
+        securityCard.getChildren().addAll(
+                lbl("Maize coverage = 1 - (maize shortage / maize demand)", "Verdana", 11, TEXT_PRI, false),
+                lbl("Tomato coverage = 1 - (tomato shortage / tomato demand in tons)", "Verdana", 11, TEXT_PRI, false),
+                lbl("Reserve ratio = maize stock after loss / 500", "Verdana", 11, TEXT_PRI, false),
+                lbl("Combined waste ratio = (maize waste + tomato waste) / (maize supply + tomato supply)", "Verdana", 11, TEXT_PRI, false),
+                lbl("Nutrition ratio = nutrition retention / 100", "Verdana", 11, TEXT_PRI, false),
+                lbl("Food security score = (maize coverage x 40) + (tomato coverage x 20) + (reserve ratio x 20) + ((1 - combined waste ratio) x 10) + (nutrition ratio x 10)", "Verdana", 11, TEXT_PRI, false),
+                lbl("Forecast demand = average of last N demand values", "Verdana", 11, TEXT_PRI, false),
+                lbl("Maize balance = surplus - shortage", "Verdana", 11, TEXT_PRI, false),
+                lbl("FRA CRITICAL if stock < 200", "Verdana", 11, TEXT_PRI, false),
+                lbl("FRA BELOW THRESHOLD if stock < 500", "Verdana", 11, TEXT_PRI, false),
+                lbl("FRA ADEQUATE if stock < 750", "Verdana", 11, TEXT_PRI, false),
+                lbl("FRA SURPLUS if stock >= 750", "Verdana", 11, TEXT_PRI, false),
+                lbl("Strong maize surplus if maize balance > 1000", "Verdana", 11, TEXT_PRI, false),
+                lbl("High tomato spoilage if spoilage rate > 25%", "Verdana", 11, TEXT_PRI, false)
+        );
+
+        ScrollPane scroll = styledScroll();
+        scroll.setContent(new VBox(18, coreCard, priceCard, storageCard, securityCard));
+        return scroll;
     }
 
     // Modal Dialog for detailed reports (Enhancement 6)
@@ -1112,7 +1889,7 @@ public class AgriTwinZM extends javafx.application.Application {
             reportContent.getChildren().add(headerBox);
             reportContent.getChildren().add(new Separator());
 
-            if ("Season Report".equals(type)) {
+            if ("Season Report".equals(type) || "Monthly Summary Report".equals(type)) {
                 reportContent.getChildren().add(lbl("═══ SEASON SUMMARY ═══", "Verdana", 14, "#2e7d32", true));
                 
                 double totRev = 0, totWaste = 0;
@@ -1652,6 +2429,10 @@ public class AgriTwinZM extends javafx.application.Application {
     }
 
     void updatePolicyResults(VBox resultsBox, double stk, double sur) {
+        updatePolicyResults(resultsBox, stk, sur, currentPolicyTomatoDaysToMarket, currentPolicyMaxStorageDays);
+    }
+
+    void updatePolicyResults(VBox resultsBox, double stk, double sur, int tomatoDaysToMarket, int maxStorageDays) {
         resultsBox.getChildren().clear();
         
         // FRA Status Card
@@ -1664,11 +2445,29 @@ public class AgriTwinZM extends javafx.application.Application {
         // Export Restriction Card
         String exportStatus = (Maize.EXPORT_RESTRICTION_ACTIVE && stk < Maize.EXPORT_RESTRICTION_THRESHOLD) ? "BLOCKED" : 
                               (sur > 0) ? "PARTIAL" : "OPEN";
-        String exportDetail = (Maize.EXPORT_RESTRICTION_ACTIVE && stk < Maize.EXPORT_RESTRICTION_THRESHOLD) ? 
-            "Exports not permitted — stock below threshold" :
-            (sur > 0) ? String.format("Up to %.0f t may be exported (60%% of surplus)", sur*0.6) : "No export restrictions";
+        String exportDetail = (Maize.EXPORT_RESTRICTION_ACTIVE && stk < Maize.EXPORT_RESTRICTION_THRESHOLD) ?
+            "Exports not permitted because reserve stock is below the threshold" :
+            (sur > 0) ? String.format("Up to %.0f t may be exported from the maize surplus", sur*0.6) : "No export restrictions";
         VBox exportCard = buildResultCard("Export Restriction", exportStatus, exportDetail,
             exportStatus.equals("BLOCKED") ? RED : (exportStatus.equals("PARTIAL") ? ORANGE : GREEN_BRIGHT));
+
+        String storageStatus;
+        String storageDetail;
+        if (tomatoDaysToMarket > maxStorageDays) {
+            storageStatus = "EXCEEDED";
+            storageDetail = String.format("Tomato days to market (%d) exceed the maximum allowable storage time (%d).",
+                tomatoDaysToMarket, maxStorageDays);
+        } else if (tomatoDaysToMarket >= Math.max(1, maxStorageDays - 1)) {
+            storageStatus = "NEAR LIMIT";
+            storageDetail = String.format("Tomato days to market (%d) are close to the maximum allowable storage time (%d).",
+                tomatoDaysToMarket, maxStorageDays);
+        } else {
+            storageStatus = "WITHIN LIMIT";
+            storageDetail = String.format("Tomato days to market (%d) remain within the maximum allowable storage time (%d).",
+                tomatoDaysToMarket, maxStorageDays);
+        }
+        VBox storageRuleCard = buildResultCard("Maximum Allowable Storage Time", storageStatus, storageDetail,
+            storageStatus.equals("EXCEEDED") ? RED : (storageStatus.equals("NEAR LIMIT") ? ORANGE : GREEN_BRIGHT));
         
         // Moisture Card
         VBox moistureCard = buildResultCard("Moisture Compliance", maize.getMoistureStatus(),
@@ -1683,7 +2482,7 @@ public class AgriTwinZM extends javafx.application.Application {
                 Tomato.PRICE_FLOOR_ZMW, Tomato.PRICE_CEILING_ZMW),
             GREEN_BRIGHT);
         
-        resultsBox.getChildren().addAll(fraCard, exportCard, moistureCard, priceCard);
+        resultsBox.getChildren().addAll(fraCard, exportCard, storageRuleCard, moistureCard, priceCard);
     }
 
     // ════════════════════════════════════════════════════════════
@@ -1873,8 +2672,8 @@ public class AgriTwinZM extends javafx.application.Application {
     Button secondaryBtn(String t) {
         Button b = new Button(t);
         b.setFont(Font.font("Verdana",11)); b.setPadding(new Insets(8,18,8,18));
-        String n="-fx-background-color: rgba(255,255,255,0.02);-fx-text-fill:"+GREEN_BRIGHT+";-fx-border-color:"+GREEN_DARK+";-fx-border-radius:999;-fx-background-radius:999;-fx-cursor:hand;";
-        String h="-fx-background-color: rgba(255,255,255,0.06);-fx-text-fill:"+GREEN_LIGHT+";-fx-border-color:"+GREEN_BRIGHT+";-fx-border-radius:999;-fx-background-radius:999;-fx-cursor:hand;";
+        String n="-fx-background-color: rgba(255,255,255,0.02);-fx-text-fill:"+BLUE_PRI+";-fx-border-color:"+BLUE_DARK+";-fx-border-radius:999;-fx-background-radius:999;-fx-cursor:hand;";
+        String h="-fx-background-color: rgba(255,255,255,0.06);-fx-text-fill:"+BLUE_BRIGHT+";-fx-border-color:"+BLUE_BRIGHT+";-fx-border-radius:999;-fx-background-radius:999;-fx-cursor:hand;";
         b.setStyle(n); b.setOnMouseEntered(e->b.setStyle(h)); b.setOnMouseExited(e->b.setStyle(n));
         return b;
     }
@@ -2082,12 +2881,12 @@ public class AgriTwinZM extends javafx.application.Application {
     // ════════════════════════════════════════════════════════════
     String recommendations(SupplyDemandEngine.SupplyResult mr, SupplyDemandEngine.SupplyResult tr, double stock, double nut) {
         StringBuilder sb = new StringBuilder();
-        if (mr.shortage>0) sb.append("  • MAIZE: Release FRA reserves — shortage of ").append(fmt2(mr.shortage)).append(" t.\n");
-        if (mr.surplus>0)  sb.append("  • MAIZE: Store surplus in FRA-approved warehouse.\n");
-        if (stock < Maize.FRA_RESERVE_THRESHOLD) sb.append("  • MAIZE: Urgently replenish FRA reserves.\n");
-        if (tr.waste > tr.supply*0.25) sb.append("  • TOMATO: High spoilage — upgrade to cold storage.\n");
+        if (mr.shortage>0) sb.append("  • MAIZE: Demand is higher than supply by ").append(fmt2(mr.shortage)).append(" t, so release FRA reserves.\n");
+        if (mr.surplus>0)  sb.append("  • MAIZE: Supply is higher than demand, so store the surplus safely.\n");
+        if (stock < Maize.FRA_RESERVE_THRESHOLD) sb.append("  • MAIZE: Reserve stock is low, so replenish FRA reserves.\n");
+        if (tr.waste > tr.supply*0.25) sb.append("  • TOMATO: Too much produce is being lost before sale, so upgrade to cold storage.\n");
         if (tr.shortage>0) sb.append("  • TOMATO: Source additional supply from nearby districts.\n");
-        if (nut<70)        sb.append("  • TOMATO: Nutritional quality low — reduce time to market.\n");
+        if (nut<70)        sb.append("  • TOMATO: Nutritional quality is falling, so reduce time to market.\n");
         if (sb.isEmpty())  sb.append("  • All indicators within acceptable range.\n");
         return sb.toString();
     }
@@ -2102,8 +2901,8 @@ public class AgriTwinZM extends javafx.application.Application {
     String statusColor(String s) {
         return switch(s) {
             case "OPTIMAL","ADEQUATE","SURPLUS","FOOD SECURE","BALANCED","INACTIVE" -> GREEN_BRIGHT;
-            case "ELEVATED","BELOW THRESHOLD","MODERATELY SECURE","AT RISK","ACTIVE" -> ORANGE;
-            case "DANGEROUS","CRITICAL","SEVERE SHORTAGE","SEVERE OVERSUPPLY" -> RED;
+            case "ELEVATED","BELOW THRESHOLD","MODERATELY SECURE","AT RISK","ACTIVE","SHORTAGE","OVERSUPPLY" -> ORANGE;
+            case "DANGEROUS","CRITICAL" -> RED;
             default -> GREEN_LIGHT;
         };
     }

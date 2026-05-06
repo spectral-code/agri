@@ -42,6 +42,7 @@ public class SimulationDataManager {
         } catch (IOException e) { e.printStackTrace(); }
     }
 
+    // Reads the text save file back into domain objects that the UI can consume immediately.
     public static SimulationState loadSimulation() {
         File f = new File(DATA_FILE);
         if (!f.exists()) return null;
@@ -101,6 +102,7 @@ public class SimulationDataManager {
     }
 
     // Saves one simulation snapshot to SQLite.
+    // Sends the current state to SQLite and returns whether the operation succeeded.
     public static boolean saveSimulationToDatabase(Maize maize, Tomato tomato, int currentMonth) {
         DatabaseManager.initialize();
         if (!DatabaseManager.isAvailable()) return false;
@@ -115,6 +117,7 @@ public class SimulationDataManager {
     }
 
     // Loads only the newest snapshot from SQLite.
+    // Loads the latest available SQLite snapshot for quick restore in the UI.
     public static SimulationState loadSimulationFromDatabase() {
         DatabaseManager.initialize();
         if (!DatabaseManager.isAvailable()) return null;
@@ -168,6 +171,7 @@ public class SimulationDataManager {
         }
     }
 
+    // Small transport object used to move a saved state between persistence and UI layers.
     public static class SimulationState {
         // Simple container used when loading a snapshot back into the UI.
         public final Maize maize; public final Tomato tomato; public final int month;

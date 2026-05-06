@@ -44,6 +44,7 @@ public class Tomato {
         this.isGreenhouse       = isGreenhouse;
     }
 
+    // Short-form constructor used when only the market-facing tomato values are needed.
     public Tomato(String name, double productionVolume, int shelfLife,
                   String storageType, double spoilageRate, double marketPricePerCrate) {
         // Convenience constructor used by persistence/database code paths.
@@ -129,14 +130,17 @@ public class Tomato {
     public ArrayList<Double> getSpoilageHistory()  { return spoilageHistory; }
     public ArrayList<String> getMonthLabels()      { return monthLabels; }
 
+    // Shared validator for volume values and other non-negative tomato fields.
     private double sanitizeNonNegative(double value) {
         return Math.max(0.0, value);
     }
 
+    // Shared clamp helper keeps values inside safe operating bounds.
     private double clamp(double value, double min, double max) {
         return Math.max(min, Math.min(max, value));
     }
 
+    // Only the two supported storage modes are allowed through the model.
     private String sanitizeStorageType(String value) {
         return value != null && value.equalsIgnoreCase("cold") ? "cold" : "open";
     }

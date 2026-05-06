@@ -1,23 +1,23 @@
-# AgriTwin-ZM Save File — 2026-04-22 10:58:54
+# AgriTwin-ZM Save File — 2026-05-06 02:33:02
 [META]
-month=1
+month=3
 [MAIZE]
 name=Zambian White Maize
 variety=SC403
 region=Lusaka Province
-production=2000.0
+production=1200.0
 storage_capacity=1800.0
-moisture=14.5
-price_per_ton=1800.0
+moisture=13.5
+price_per_ton=2479.1666666666665
 loss_per_month=3.0
-current_stock=1940.0
+current_stock=97.0
 [TOMATO]
 name=Local Roma Tomato
 variety=Roma
-region=Lusaka
-production=2000.0
+region=Central Province
+production=400.0
 shelf_life=7
 storage_type=open
 spoilage_rate=8.0
-price_per_crate=400.0
-temperature=8.0
+price_per_crate=154.590176
+temperature=28.0

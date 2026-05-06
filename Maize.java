@@ -47,6 +47,7 @@ public class Maize {
         this.isOrganicCertified     = isOrganicCertified;
     }
 
+    // Short-form constructor used when only the operational maize values matter.
     public Maize(String name, double productionVolume, double storageCapacity,
                  double moistureLevel, double pricePerTon, double lossPercentagePerMonth) {
         // Convenience constructor for persistence/loading paths that do not care about every metadata field.
@@ -130,10 +131,12 @@ public class Maize {
     public ArrayList<Double> getStockHistory()  { return stockHistory; }
     public ArrayList<String> getMonthLabels()   { return monthLabels; }
 
+    // Shared validator for fields that should never go below zero.
     private double sanitizeNonNegative(double value) {
         return Math.max(0.0, value);
     }
 
+    // Shared clamp helper keeps values inside their permitted ranges.
     private double clamp(double value, double min, double max) {
         return Math.max(min, Math.min(max, value));
     }
